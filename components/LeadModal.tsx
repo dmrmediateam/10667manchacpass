@@ -81,7 +81,7 @@ export default function LeadModal() {
 
     // Move focus into the dialog, and keep Tab cycling inside it.
     const dialog = dialogRef.current;
-    window.setTimeout(() => dialog?.querySelector<HTMLElement>("button, input")?.focus(), 60);
+    window.setTimeout(() => dialog?.querySelector<HTMLElement>(".lead-form__step button, .lead-form__step input")?.focus({ preventScroll: true }), 60);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
       if (event.key !== "Tab" || !dialog) return;

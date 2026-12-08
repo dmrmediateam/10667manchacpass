@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Lockup } from "@/components/BrandMark";
 import { site } from "@/site.config";
 import { fullAddress, priceReduction, telHref } from "@/lib/format";
 import { CtaLink, MailIcon, PhoneIcon, Title } from "@/components/ui";
@@ -569,7 +570,9 @@ export function Footer() {
       <div className="container">
         <div className="footer__top">
           <div>
-            <p className="footer__wordmark">{brand.wordmark}</p>
+            <p className="footer__wordmark" aria-label={brand.wordmark}>
+              <Lockup size="footer" />
+            </p>
             <p className="footer__address">{fullAddress(property)}</p>
             <p className="footer__address">{property.neighborhood}</p>
           </div>

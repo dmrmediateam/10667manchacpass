@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { site } from "@/site.config";
 import { getAttribution } from "@/lib/attribution";
 import { setUserData, trackEvent } from "@/lib/analytics";
@@ -15,7 +15,8 @@ type Status = "idle" | "submitting" | "success" | "error";
 
    Questions first, contact details last: a visitor who has already tapped two
    easy answers is far more likely to finish than one faced with a name/email/
-   phone wall up front. Each question auto-advances on tap.
+   phone wall up front. Each question auto-advances on tap; name, then email
+   and phone, each get their own screen with a pinned Continue button.
    ========================================================================== */
 
 function upcomingDays(count: number): string[] {
@@ -88,6 +89,20 @@ function ScheduleStep({
   );
 }
 
+type Contact = { name: string; email: string; phone: string; message: string };
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** (225) 445-4152 as the visitor types; leaves anything non-US alone. */
+function formatPhone(raw: string): string {
+  const d = raw.replace(/\D/g, "");
+  if (raw.trim().startsWith("+") && !raw.trim().startsWith("+1")) return raw;
+  const n = d.length === 11 && d.startsWith("1") ? d.slice(1) : d.slice(0, 10);
+  if (n.length < 4) return n;
+  if (n.length < 7) return `(${n.slice(0, 3)}) ${n.slice(3)}`;
+  return `(${n.slice(0, 3)}) ${n.slice(3, 6)}-${n.slice(6)}`;
+}
+
 export default function LeadForm({
   formKey,
   variant,
@@ -104,37 +119,84 @@ export default function LeadForm({
 }) {
   const config = site.forms[formKey];
   const ids = useId();
-  const totalSteps = config.questions.length + 1;
-  const [step, setStep] = useState(() => {
+  const questionCount = config.questions.length;
+  // Questions, then name, then email + phone. One thing per screen.
+  const totalSteps = questionCount + 2;
+  const [firstStep] = useState(() => {
     // Skip over the leading questions that already have an answer.
     let first = 0;
-    while (first < config.questions.length && initialAnswers?.[config.questions[first].name]) first++;
+    while (first < questionCount && initialAnswers?.[config.questions[first].name]) first++;
     return first;
   });
+  const [step, setStep] = useState(firstStep);
   const [answers, setAnswers] = useState<Record<string, string>>(() => ({ ...initialAnswers }));
-  const [stepReady, setStepReady] = useState(false);
+  const [scheduleComplete, setScheduleComplete] = useState(false);
+  const [contact, setContact] = useState<Contact>({ name: "", email: "", phone: "", message: "" });
+  const [touched, setTouched] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
+  const advanceTimer = useRef<number | undefined>(undefined);
 
   const question = config.questions[step];
-  const onContactStep = step === config.questions.length;
+  const onNameStep = step === questionCount;
+  const onReachStep = step === questionCount + 1;
+
+  const nameOk = contact.name.trim().length >= 2;
+  const emailOk = EMAIL_RE.test(contact.email.trim());
+  const phoneDigits = contact.phone.replace(/\D/g, "").length;
+  const phoneOk = config.requirePhone ? phoneDigits >= 10 : phoneDigits === 0 || phoneDigits >= 10;
+
+  const canContinue = question
+    ? Boolean(answers[question.name]) && (question.kind !== "schedule" || scheduleComplete)
+    : onNameStep
+      ? nameOk
+      : emailOk && phoneOk;
+
+  useEffect(() => () => window.clearTimeout(advanceTimer.current), []);
+
+  const goTo = (next: number) => {
+    window.clearTimeout(advanceTimer.current);
+    setTouched(false);
+    setStep(Math.max(0, Math.min(next, totalSteps - 1)));
+  };
 
   const advance = () => {
     trackEvent("lead_step", { form_type: formKey, step: step + 1, location });
-    setStepReady(false);
-    setStep((s) => Math.min(s + 1, totalSteps - 1));
+    goTo(step + 1);
   };
 
-  const answer = (name: string, value: string, autoAdvance: boolean) => {
+  const choose = (name: string, value: string) => {
     setAnswers((a) => ({ ...a, [name]: value }));
-    setStepReady(Boolean(value) && autoAdvance);
-    // Brief pause so the selected state registers before the step changes.
-    if (autoAdvance) window.setTimeout(advance, 260);
+    // A tap is an answer: move on after the selected state has registered.
+    window.clearTimeout(advanceTimer.current);
+    advanceTimer.current = window.setTimeout(() => {
+      trackEvent("lead_step", { form_type: formKey, step: step + 1, location });
+      setTouched(false);
+      setStep((s) => Math.min(s + 1, totalSteps - 1));
+    }, 280);
   };
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.currentTarget).entries()) as Record<string, string>;
-    const fields = { formType: formKey, ...answers, ...data };
+    // Enter on an earlier step means "continue", not "send".
+    if (!onReachStep) {
+      if (canContinue) advance();
+      else setTouched(true);
+      return;
+    }
+    if (!canContinue) {
+      setTouched(true);
+      return;
+    }
+    const honeypot = Object.fromEntries(new FormData(event.currentTarget).entries()) as Record<string, string>;
+    const fields = {
+      formType: formKey,
+      ...answers,
+      ...honeypot,
+      name: contact.name.trim(),
+      email: contact.email.trim(),
+      phone: contact.phone.trim(),
+      message: contact.message.trim(),
+    };
     setStatus("submitting");
     try {
       const res = await fetch("/api/lead", {
@@ -148,7 +210,7 @@ export default function LeadForm({
         }),
       });
       if (!res.ok) throw new Error("request failed");
-      setUserData({ email: data.email, phone: data.phone });
+      setUserData({ email: fields.email, phone: fields.phone });
       const { qualified } = qualify(fields);
       trackEvent("generate_lead", {
         form_type: formKey,
@@ -190,24 +252,25 @@ export default function LeadForm({
     );
   }
 
+  const firstName = contact.name.trim().split(/\s+/)[0];
+  // The title and pitch sit on the first screen only; later screens are just the question.
+  const showIntro = step === firstStep;
+
   return (
     <div className={`lead-form lead-form--${variant}`}>
-      <p className="eyebrow">{config.eyebrow}</p>
-      <h3 className="lead-form__title" id={`${ids}-title`}>
-        {config.title}
-      </h3>
-      <p className="lead-form__body">{config.body}</p>
-
-      <div className="lead-form__progress" aria-hidden="true">
-        {Array.from({ length: totalSteps }, (_, i) => (
-          <span key={i} className={i <= step ? "is-done" : ""} />
-        ))}
+      <div className="lead-form__head">
+        <div className="lead-form__meta">
+          <p className="eyebrow">{config.eyebrow}</p>
+          <p className="lead-form__step-count" aria-live="polite">
+            {step + 1} / {totalSteps}
+          </p>
+        </div>
+        <div className="lead-form__progress" aria-hidden="true">
+          <span style={{ transform: `scaleX(${(step + 1) / totalSteps})` }} />
+        </div>
       </div>
-      <p className="lead-form__step-count" aria-live="polite">
-        Step {step + 1} of {totalSteps}
-      </p>
 
-      <form className="lead-form__form" onSubmit={handleSubmit} noValidate={false}>
+      <form className="lead-form__form" onSubmit={handleSubmit} noValidate>
         {/* Honeypot: hidden from people and screen readers, visible to
             DOM-walking bots. Never type="hidden": most form-fillers skip
             those, which defeats the point. Caught server-side by isSpam(). */}
@@ -219,6 +282,13 @@ export default function LeadForm({
         </div>
 
         <div className="lead-form__step" key={step}>
+          {showIntro ? (
+            <div className="lead-form__intro">
+              <h3 className="lead-form__title">{config.title}</h3>
+              <p className="lead-form__body">{config.body}</p>
+            </div>
+          ) : null}
+
           {question ? (
             <>
               <p className="lead-form__question">{question.question}</p>
@@ -230,7 +300,7 @@ export default function LeadForm({
                       type="button"
                       className={`lead-form__choice${answers[question.name] === option.label ? " is-selected" : ""}`}
                       aria-pressed={answers[question.name] === option.label}
-                      onClick={() => answer(question.name, option.label, true)}
+                      onClick={() => choose(question.name, option.label)}
                     >
                       {option.label}
                     </button>
@@ -242,71 +312,116 @@ export default function LeadForm({
                   value={answers[question.name] ?? ""}
                   onChange={(value, complete) => {
                     setAnswers((a) => ({ ...a, [question.name]: value }));
-                    setStepReady(complete);
+                    setScheduleComplete(complete);
                   }}
                 />
               )}
-              <div className="lead-form__actions">
-                {step > 0 ? (
-                  <button type="button" className="lead-form__back" onClick={() => setStep((s) => s - 1)}>
-                    Back
-                  </button>
-                ) : (
-                  <span />
-                )}
-                <button
-                  type="button"
-                  className="btn btn--accent"
-                  disabled={!answers[question.name] || (question.kind === "schedule" && !stepReady)}
-                  onClick={advance}
-                >
-                  Continue
-                </button>
-              </div>
             </>
           ) : null}
 
-          {onContactStep ? (
+          {onNameStep ? (
             <>
-              <p className="lead-form__question">{config.contactQuestion}</p>
+              <p className="lead-form__question">Almost there. What&apos;s your name?</p>
+              <label className="field">
+                <span>Full name</span>
+                <input
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  autoCapitalize="words"
+                  enterKeyHint="next"
+                  autoFocus
+                  value={contact.name}
+                  onChange={(e) => setContact((c) => ({ ...c, name: e.target.value }))}
+                  aria-invalid={touched && !nameOk}
+                />
+              </label>
+              {touched && !nameOk ? <p className="lead-form__hint">Please enter your name.</p> : null}
+            </>
+          ) : null}
+
+          {onReachStep ? (
+            <>
+              <p className="lead-form__question">
+                {firstName ? `Thanks, ${firstName}. ` : ""}
+                {config.contactQuestion}
+              </p>
               <div className="lead-form__fields">
                 <label className="field">
-                  <span>Full name</span>
-                  <input name="name" type="text" autoComplete="name" required />
-                </label>
-                <label className="field">
                   <span>Email</span>
-                  <input name="email" type="email" autoComplete="email" inputMode="email" required />
+                  <input
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    enterKeyHint="next"
+                    autoFocus
+                    value={contact.email}
+                    onChange={(e) => setContact((c) => ({ ...c, email: e.target.value }))}
+                    aria-invalid={touched && !emailOk}
+                  />
                 </label>
                 <label className="field">
-                  <span>Phone{config.requirePhone ? "" : " (optional)"}</span>
-                  <input name="phone" type="tel" autoComplete="tel" inputMode="tel" required={config.requirePhone} />
+                  <span>Mobile{config.requirePhone ? "" : " (optional)"}</span>
+                  <input
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    enterKeyHint="send"
+                    value={contact.phone}
+                    onChange={(e) => setContact((c) => ({ ...c, phone: formatPhone(e.target.value) }))}
+                    aria-invalid={touched && !phoneOk}
+                  />
                 </label>
                 {config.messagePlaceholder ? (
-                  <label className="field field--wide">
-                    <span>Message</span>
-                    <input name="message" type="text" placeholder={config.messagePlaceholder} />
+                  <label className="field">
+                    <span>Note (optional)</span>
+                    <input
+                      name="message"
+                      type="text"
+                      placeholder={config.messagePlaceholder.replace(/\s*\(optional\)$/, "")}
+                      value={contact.message}
+                      onChange={(e) => setContact((c) => ({ ...c, message: e.target.value }))}
+                    />
                   </label>
                 ) : null}
               </div>
+              {touched && !emailOk ? <p className="lead-form__hint">Please check your email address.</p> : null}
+              {touched && emailOk && !phoneOk ? <p className="lead-form__hint">Please enter a 10-digit phone number.</p> : null}
               {status === "error" ? (
                 <p className="lead-form__error" role="alert">
                   We couldn&apos;t send that just now. Please try again, or call {site.agent.phoneDisplay}.
                 </p>
               ) : null}
-              <div className="lead-form__actions">
-                <button type="button" className="lead-form__back" onClick={() => setStep((s) => s - 1)}>
-                  Back
-                </button>
-                <button type="submit" className="btn btn--accent" disabled={status === "submitting"}>
-                  {status === "submitting" ? "Sending…" : config.submitLabel}
-                </button>
-              </div>
-              <p className="lead-form__fineprint">
-                By submitting you agree to be contacted about this property by phone, text or email. No spam, ever.
-              </p>
             </>
           ) : null}
+        </div>
+
+        {onReachStep ? (
+          <p className="lead-form__fineprint">
+            By submitting you agree to be contacted about this property by phone, text or email. No spam, ever.
+          </p>
+        ) : null}
+        <div className="lead-form__actions">
+          {step > 0 ? (
+            <button type="button" className="lead-form__back" onClick={() => goTo(step - 1)} aria-label="Back">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          ) : null}
+          {onReachStep ? (
+            <button type="submit" className="btn btn--accent lead-form__next" disabled={status === "submitting"}>
+              {status === "submitting" ? "Sending…" : config.submitLabel}
+            </button>
+          ) : (
+            // A submit button, so Enter / the keyboard's "Next" key continues;
+            // handleSubmit only sends on the last screen.
+            <button type="submit" className="btn btn--accent lead-form__next" aria-disabled={!canContinue}>
+              Continue
+            </button>
+          )}
         </div>
       </form>
     </div>

@@ -1,29 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Manrope, Newsreader } from "next/font/google";
+import { Jost, Libre_Caslon_Display } from "next/font/google";
 import type { CSSProperties } from "react";
 import { site } from "@/site.config";
 import TrackingScripts from "@/components/TrackingScripts";
 import "./globals.css";
 
-const display = Newsreader({
+// Caslon: the face of old Southern broadsheets and land deeds. Jost (a Futura
+// cut) for text and labels, like a printed estate brochure.
+const display = Libre_Caslon_Display({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
+  weight: "400",
   display: "swap",
 });
 
-const sans = Manrope({
+const sans = Jost({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const mono = DM_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -62,7 +56,7 @@ const themeVars = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} style={themeVars}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`} style={themeVars}>
       <body>
         {site.tracking.gtmId ? (
           <noscript>

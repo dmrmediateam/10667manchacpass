@@ -2,8 +2,8 @@
    10667 Manchac Pass · The Original Modern Farmhouse
 
    Brand: bayou black and limestone, with heart-pine amber taken from the
-   reclaimed timbers. Newsreader for display, Manrope for text, DM Mono for
-   the captions and chapter marks, like an architect's monograph.
+   reclaimed timbers. Libre Caslon Display for headlines, Jost (a Futura cut)
+   for text and the tracked-caps labels, like a printed estate brochure.
 
    Colour tokens (--accent, --canvas, --cream ...) are set on <html> from
    site.config.ts. Sections are dark by default; `.light` redefines the
@@ -127,9 +127,9 @@ button {
   align-items: center;
   gap: 12px;
   margin: 0 0 20px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11.5px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--eyebrow);
@@ -140,9 +140,10 @@ button {
   align-items: center;
   gap: 16px;
   margin: 0 0 clamp(28px, 4vw, 48px);
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11.5px;
   letter-spacing: 0.16em;
+  font-weight: 500;
   text-transform: uppercase;
   color: var(--eyebrow);
 }
@@ -151,7 +152,7 @@ button {
   min-width: 2.2em;
   font-family: var(--font-display), Georgia, serif;
   font-size: 15px;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: 0.04em;
 }
 
@@ -179,7 +180,7 @@ button {
 }
 
 .title-line--italic {
-  font-style: italic;
+  font-style: normal;
   color: var(--italic);
 }
 
@@ -195,7 +196,7 @@ button {
   display: flex;
   gap: 14px;
   margin-top: 14px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   line-height: 1.5;
   letter-spacing: 0.06em;
@@ -491,28 +492,67 @@ button {
 
 .nav__brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   color: #fff;
 }
 
-.nav__no {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+/* Logo lockup: gable-over-water mark, a hairline, then the name in spaced
+   Caslon capitals over the house number in tracked Jost. */
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+}
+
+.lockup__mark {
+  flex: none;
+  width: 38px;
+  height: 38px;
   color: var(--accent);
 }
 
-.nav__wordmark {
+.lockup__text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 12px;
+  border-left: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.lockup__name {
   font-family: var(--font-display), Georgia, serif;
-  font-size: 23px;
+  font-size: 17px;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.nav__wordmark em {
-  font-style: italic;
+.lockup__sub {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
   color: var(--accent);
+}
+
+.lockup--footer .lockup__mark {
+  width: 56px;
+  height: 56px;
+}
+
+.lockup--footer .lockup__name {
+  font-size: 26px;
+}
+
+.lockup--footer .lockup__sub {
+  font-size: 10.5px;
 }
 
 .nav__links {
@@ -729,7 +769,7 @@ button {
   align-items: center;
   gap: 14px;
   margin: 0 0 26px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -764,7 +804,7 @@ button {
 }
 
 .hero__title-line.is-italic {
-  font-style: italic;
+  font-style: normal;
   color: var(--accent);
 }
 
@@ -804,7 +844,7 @@ button {
 }
 
 .hero__film-time {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-weight: 400;
   letter-spacing: 0.06em;
   color: rgba(255, 255, 255, 0.6);
@@ -812,7 +852,7 @@ button {
 
 .hero__address {
   margin: 30px 0 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -839,7 +879,7 @@ button {
 }
 
 .hero-card__label {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -873,7 +913,7 @@ button {
 
 .hero-card__eyebrow {
   margin: 0 0 6px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -974,7 +1014,7 @@ button {
 }
 
 .facts__list span {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1006,7 +1046,7 @@ button {
   align-items: center;
   gap: 36px;
   padding: 16px 0 16px 36px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1109,7 +1149,7 @@ button {
 }
 
 .stats dt {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1131,7 +1171,7 @@ button {
 }
 
 .highlight__kicker {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11.5px;
   color: var(--accent-ink);
 }
@@ -1257,7 +1297,7 @@ button {
 .film__time {
   position: absolute;
   top: calc(100% + 14px);
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 12px;
   letter-spacing: 0.12em;
   color: #fff;
@@ -1451,13 +1491,13 @@ button {
 }
 
 .siteplan__marker text {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 15px;
   fill: var(--on-accent);
 }
 
 .siteplan__north text {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 12px;
   letter-spacing: 0.2em;
   fill: var(--faint);
@@ -1489,7 +1529,7 @@ button {
   height: 24px;
   border-radius: 50%;
   background: var(--accent);
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   color: var(--on-accent);
 }
@@ -1527,7 +1567,7 @@ button {
 }
 
 .land-card__n {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   color: var(--accent);
 }
@@ -1588,7 +1628,7 @@ button {
   left: 16px;
   padding: 7px 11px 6px;
   background: var(--cream);
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1674,7 +1714,7 @@ button {
   left: 18px;
   bottom: 16px;
   z-index: 1;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1766,7 +1806,7 @@ button {
   padding: 0 16px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1858,7 +1898,7 @@ button {
   inset: auto 0 0;
   padding: 26px 14px 10px;
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.65), transparent);
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1935,7 +1975,7 @@ button {
   justify-content: center;
   gap: 18px;
   margin: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1983,7 +2023,7 @@ button {
 
 .room__index {
   margin: 0 0 40px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11.5px;
   letter-spacing: 0.1em;
   color: var(--faint);
@@ -2052,7 +2092,7 @@ button {
   border-radius: 2px 14px 2px 2px;
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.6rem;
-  font-style: italic;
+  font-style: normal;
   color: var(--accent);
 }
 
@@ -2131,7 +2171,7 @@ button {
 
 .ledger__title {
   margin: 0 0 28px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2231,7 +2271,7 @@ button {
   margin: 0 0 24px;
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.9rem, 3.6vw, 3.3rem);
-  font-style: italic;
+  font-style: normal;
   font-weight: 300;
   line-height: 1.2;
   color: #fff;
@@ -2239,7 +2279,7 @@ button {
 }
 
 .quote__text footer {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2275,7 +2315,7 @@ button {
 }
 
 .specs__price span {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2446,7 +2486,7 @@ button {
   background: var(--ink);
   font-family: var(--font-display), Georgia, serif;
   font-size: 2rem;
-  font-style: italic;
+  font-style: normal;
   color: var(--accent);
 }
 
@@ -2456,7 +2496,7 @@ button {
 
 .agent__role {
   margin: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2556,37 +2596,48 @@ button {
   color: var(--muted);
 }
 
-.lead-form__progress {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 10px;
+.lead-form__head {
+  margin-bottom: clamp(24px, 3vw, 34px);
 }
 
-.lead-form__progress span {
-  position: relative;
-  flex: 1;
+.lead-form__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lead-form__meta .eyebrow {
+  margin: 0;
+}
+
+.lead-form__progress {
   height: 2px;
+  margin-top: 14px;
   overflow: hidden;
   background: var(--line);
 }
 
-.lead-form__progress span::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.lead-form__progress span {
+  display: block;
+  height: 100%;
   background: var(--eyebrow);
-  transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.6s var(--ease);
 }
 
-.lead-form__progress span.is-done::after {
-  transform: scaleX(1);
+.lead-form__intro {
+  margin-bottom: 26px;
+}
+
+.lead-form__intro .lead-form__body {
+  margin-bottom: 0;
 }
 
 .lead-form__step-count {
-  margin: 0 0 22px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -2609,10 +2660,11 @@ button {
 }
 
 .lead-form__question {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-family: var(--font-display), Georgia, serif;
-  font-size: 1.5rem;
-  line-height: 1.3;
+  font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .lead-form__choices {
@@ -2699,7 +2751,7 @@ button {
 }
 
 .lead-form__day span {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -2727,8 +2779,7 @@ button {
 
 .lead-form__fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 14px;
 }
 
 .field {
@@ -2743,7 +2794,7 @@ button {
 }
 
 .field span {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2778,24 +2829,51 @@ button {
 
 .lead-form__actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 24px;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.lead-form__next {
+  flex: 1;
+  min-height: 56px;
+}
+
+.lead-form__next[aria-disabled="true"] {
+  opacity: 0.4;
 }
 
 .lead-form__back {
-  min-height: 44px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   color: var(--muted);
-  transition: color 0.3s;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.lead-form__back svg {
+  width: 20px;
+  height: 20px;
 }
 
 .lead-form__back:hover {
+  border-color: var(--accent-line);
   color: var(--fg);
+}
+
+.lead-form__hint {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: #e0957f;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #c4503a;
 }
 
 .lead-form__error {
@@ -2905,6 +2983,10 @@ button {
   top: 18px;
   right: 18px;
   z-index: 2;
+}
+
+.lead-form--modal .lead-form__meta {
+  padding-right: 56px;
 }
 
 .modal.is-closing .modal__backdrop {
@@ -3038,7 +3120,7 @@ button {
 }
 
 .footer__wordmark {
-  margin: 0 0 10px;
+  margin: 0 0 22px;
   font-family: var(--font-display), Georgia, serif;
   font-size: 2.2rem;
   font-weight: 300;
@@ -3365,19 +3447,60 @@ button {
     right: 10px;
   }
 
-  /* Bottom sheet on phones */
+  /* Full-screen step flow on phones: question up top, Continue pinned to
+     the thumb zone, nothing of the page peeking out behind it. */
   .modal {
-    place-items: end stretch;
+    place-items: stretch;
     padding: 0;
   }
 
   .modal__dialog {
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    max-height: 92dvh;
-    border-radius: 14px 14px 0 0;
-    border-bottom: 0;
-    padding-bottom: calc(30px + env(safe-area-inset-bottom));
+    height: 100dvh;
+    max-height: none;
+    padding: 22px 20px 0;
+    border: 0;
+    border-top: 3px solid var(--accent);
+    border-radius: 0;
     animation-name: sheet-in;
+  }
+
+  .modal__close {
+    top: 12px;
+    right: 10px;
+  }
+
+  .lead-form--modal {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .lead-form--modal .lead-form__form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .lead-form--modal .lead-form__step {
+    flex: 1;
+  }
+
+  .lead-form--modal .lead-form__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 24px -20px 0;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--canvas-2);
+  }
+
+  .lead-form--modal.lead-form--success {
+    justify-content: center;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
   }
 
   .modal.is-closing .modal__dialog {
@@ -3439,7 +3562,7 @@ button {
   }
 
   .sticky-cta__price span {
-    font-family: var(--font-mono), ui-monospace, monospace;
+    font-family: var(--font-sans), system-ui, sans-serif;
     font-size: 10.5px;
     color: var(--muted);
     white-space: nowrap;
@@ -3470,8 +3593,13 @@ button {
     display: none;
   }
 
-  .nav__wordmark {
-    font-size: 21px;
+  .lockup--nav .lockup__mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lockup--nav .lockup__name {
+    font-size: 15px;
   }
 
   .hero {
@@ -3608,10 +3736,6 @@ button {
 
   .lead-form__choices--row .lead-form__choice::after {
     display: none;
-  }
-
-  .lead-form__actions .btn {
-    flex: 1;
   }
 
   .footer__bottom {

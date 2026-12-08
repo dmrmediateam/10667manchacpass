@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { site } from "@/site.config";
 import { CtaLink } from "@/components/ui";
+import { Lockup } from "@/components/BrandMark";
 
 export default function Navbar() {
   const [solid, setSolid] = useState(false);
@@ -32,10 +33,7 @@ export default function Navbar() {
           {site.brand.logoSrc ? (
             <Image src={site.brand.logoSrc} alt={site.brand.wordmark} width={180} height={40} priority className="nav__logo" />
           ) : (
-            <>
-              <span className="nav__no">{site.property.street.split(" ")[0]}</span>
-              <span className="nav__wordmark">{site.brand.wordmark}</span>
-            </>
+            <Lockup />
           )}
         </a>
 
