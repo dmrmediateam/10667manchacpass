@@ -1,0 +1,101 @@
+import { site } from "@/site.config";
+import { fullAddress } from "@/lib/format";
+import Motion from "@/components/Motion";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Gallery from "@/components/Gallery";
+import LeadModal from "@/components/LeadModal";
+import StickyCta from "@/components/StickyCta";
+import FilmModal from "@/components/FilmModal";
+import ExitIntent from "@/components/ExitIntent";
+import {
+  Craft,
+  Day,
+  Enquire,
+  Film,
+  Footer,
+  Land,
+  Location,
+  Overview,
+  OwnersFile,
+  Quote,
+  Rooms,
+  Specs,
+  Ticker,
+} from "@/components/Sections";
+
+/** Listing structured data, so search and AI results show price and specs. */
+function listingJsonLd() {
+  const { property, agent } = site;
+  return {
+    "@context": "https://schema.org",
+    "@type": "RealEstateListing",
+    name: property.name,
+    description: site.seo.description,
+    url: site.siteUrl,
+    image: site.gallery.images.slice(0, 6).map((i) => `${site.siteUrl}${i.src}`),
+    offers: {
+      "@type": "Offer",
+      price: property.price.replace(/[^\d.]/g, ""),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+    about: {
+      "@type": "Residence",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: property.street,
+        addressLocality: property.city,
+        addressRegion: property.region,
+        postalCode: property.postalCode,
+        addressCountry: "US",
+      },
+      numberOfRooms: property.beds,
+      numberOfBathroomsTotal: property.baths + (property.halfBaths ?? 0) * 0.5,
+      floorSize: { "@type": "QuantitativeValue", value: property.sqft, unitCode: "FTK" },
+      yearBuilt: property.yearBuilt,
+    },
+    provider: {
+      "@type": "RealEstateAgent",
+      name: agent.name,
+      telephone: agent.phone,
+      email: agent.email,
+      worksFor: agent.brokerage,
+    },
+    contentLocation: fullAddress(property),
+  };
+}
+
+export default function Page() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listingJsonLd()).replace(/</g, "\\u003c") }}
+      />
+      <Motion />
+      <Navbar />
+      <main>
+        <Hero />
+        <Ticker />
+        <Overview />
+        <Film />
+        <Land />
+        <Day />
+        <Gallery />
+        <Rooms />
+        <OwnersFile />
+        <Craft />
+        <Quote />
+        <Specs />
+        <Location />
+        <Enquire />
+      </main>
+      <Footer />
+      <StickyCta />
+      <LeadModal />
+      <FilmModal />
+      <ExitIntent />
+    </>
+  );
+}
