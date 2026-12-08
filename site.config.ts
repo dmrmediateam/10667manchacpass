@@ -119,7 +119,6 @@ export const site: SiteConfig = {
     region: "LA",
     postalCode: "70817",
     neighborhood: "The Landing at Mallard Lakes",
-    status: "Price Improved",
     price: "$2,495,000",
     previousPrice: "$2,695,000",
     beds: 5,
@@ -168,11 +167,10 @@ export const site: SiteConfig = {
   heroCard: {
     eyebrow: "The Owner's File",
     title: "Site plan, room dimensions and utility history",
-    body: "Two quick taps, then Calvin sends it.",
+    body: "Two taps and we send it. No obligation.",
     question: "timeline",
   },
   ticker: [
-    "Price improved by $200,000",
     "Largest lot in The Landing",
     "24 homesites on one gated street",
     "The builder's own residence since 2013",
@@ -245,6 +243,33 @@ export const site: SiteConfig = {
       rear: "Open lawn & back acreage",
       beyond: "Trail access to 20+ acres of community woods, the pond & Bayou Manchac",
       note: "Drawn from the builder's site plan. Not a survey; ask for the recorded plat.",
+      // Shown when a numbered area of the plan is hovered or tapped (same order as above).
+      details: [
+        {
+          title: "The end of a gated street",
+          body: "One gated street of 24 homesites, and this lot sits at the quiet, closed end of the cul-de-sac. The only traffic past the drive is your own.",
+          src: p("gated-entrance"),
+          cta: { label: "Book a private tour", form: "showing", location: "siteplan-front" },
+        },
+        {
+          title: "House, pool courtyard and workshop",
+          body: "4,848 sq ft of living space wrapped around a resort-style pool and spa, with an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
+          src: p("pool-courtyard"),
+          cta: { label: "Get the floor plan details", form: "request", location: "siteplan-house" },
+        },
+        {
+          title: "Open lawn, deep acreage",
+          body: "The land runs deep behind the house: room to hit golf balls, practise archery or ride the property by ATV, with four acres of underground dog fencing.",
+          src: a("aerial-grounds"),
+          cta: { label: "Get the site plan and plat", form: "request", location: "siteplan-lawn" },
+        },
+        {
+          title: "Woods, pond and the bayou",
+          body: "Past the rear line, 20+ acres of community woods carry walking trails to a stocked pond and the neighborhood's private launch on Bayou Manchac.",
+          src: a("nature-trail"),
+          cta: { label: "Walk the grounds in person", form: "showing", location: "siteplan-woods" },
+        },
+      ],
     },
     cards: [
       { src: a("pond-aerial"), label: "Stocked fishing pond", body: "Mature bass, bream, sac-a-lait and catfish." },
@@ -255,7 +280,7 @@ export const site: SiteConfig = {
         body: "Boat access to the Amite River, the Diversion Canal, Lake Maurepas and beyond.",
       },
     ],
-    cta: { label: "Walk the grounds with Calvin", form: "showing", location: "land" },
+    cta: { label: "Walk the grounds in person", form: "showing", location: "land" },
   },
   day: {
     eyebrow: "A Day Here",
@@ -349,7 +374,7 @@ export const site: SiteConfig = {
   ownersFile: {
     eyebrow: "The Owner's File",
     titleLines: [{ text: "What serious buyers" }, { text: "ask for first", italic: true }],
-    body: "Calvin sends the documents buyers usually request before a second visit, so you can weigh the estate properly from wherever you are.",
+    body: "We send the documents buyers usually request before a second visit, so you can weigh the estate properly from wherever you are.",
     items: [
       { title: "Site plan and recorded plat", body: "Lot lines, setbacks and drainage servitudes for all five acres." },
       { title: "Room-by-room dimensions", body: "Measured sizes for the primary suite and every bedroom." },
@@ -428,7 +453,7 @@ export const site: SiteConfig = {
           ["Previously", "$2,695,000"],
           ["HOA", "$855, billed twice a year"],
           ["Electric", "About $575 a month on average"],
-          ["Taxes", "Ask Calvin"],
+          ["Taxes", "On request"],
           ["Status", "Active"],
           ["Showings", "By appointment"],
         ],
@@ -455,7 +480,7 @@ export const site: SiteConfig = {
     eyebrow: "Private Tours",
     titleLines: [{ text: "Walk the land" }, { text: "before you decide", italic: true }],
     body:
-      "Five acres don't fit in a listing photo. Calvin will walk you through the house, the grounds and the trail toward the bayou, in person or on a live video call if you're relocating.",
+      "Five acres don't fit in a listing photo. We'll walk you through the house, the grounds and the trail toward the bayou, in person or on a live video call if you're relocating.",
   },
   finalCta: {
     titleLines: [{ text: "Take the" }, { text: "next step", italic: true }],
@@ -466,7 +491,7 @@ export const site: SiteConfig = {
       label: "Owner's File request",
       eyebrow: "The Owner's File",
       title: "Get the Owner's File",
-      body: "Site plan and plat, room dimensions, restrictions, utility history and the upgrade record, sent to you by Calvin.",
+      body: "Site plan and plat, room dimensions, restrictions, utility history and the upgrade record, sent straight to you.",
       questions: [
         {
           kind: "choice",
@@ -493,20 +518,20 @@ export const site: SiteConfig = {
           ],
         },
       ],
-      contactQuestion: "Where should Calvin send it?",
+      contactQuestion: "Where should we send it?",
       requirePhone: true,
       messagePlaceholder: "Anything you'd like to know first? (optional)",
       submitLabel: "Send Me the Owner's File",
       successTitle: "It's on its way",
       successBody:
-        "Thank you. Calvin will send the Owner's File shortly and can set up a private tour or a live video walkthrough whenever you're ready.",
+        "Thank you. The Owner's File is on its way, and we can set up a private tour or a live video walkthrough whenever you're ready.",
       conversionValue: 60,
     },
     showing: {
       label: "Tour request",
       eyebrow: "Private Tour",
-      title: "Walk the estate with Calvin",
-      body: "Pick a day. Calvin confirms the exact time, usually the same day.",
+      title: "Book a private tour",
+      body: "Pick a day. We confirm the exact time, usually the same day.",
       questions: [
         {
           kind: "schedule",
@@ -531,12 +556,12 @@ export const site: SiteConfig = {
           options: [{ label: "No, not yet" }, { label: "Yes, I have an agent" }, { label: "I am an agent" }],
         },
       ],
-      contactQuestion: "Where can Calvin reach you to confirm?",
+      contactQuestion: "Where can we reach you to confirm?",
       requirePhone: true,
       messagePlaceholder: "Questions before the tour? (optional)",
       submitLabel: "Request My Tour",
       successTitle: "Your tour request is in",
-      successBody: "Thank you. Calvin will be in touch shortly to confirm your time. If it's urgent, call or text him directly.",
+      successBody: "Thank you. We'll be in touch shortly to confirm your time. If it's urgent, call or text us directly.",
       conversionValue: 100,
     },
   },

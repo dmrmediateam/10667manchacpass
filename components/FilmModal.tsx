@@ -94,7 +94,7 @@ export default function FilmModal() {
             <p className="eyebrow">{site.property.status ?? "Offered at"} · {site.property.price}</p>
             <p className="film-modal__end-title">See it for yourself</p>
             <p className="film-modal__end-body">
-              Calvin can walk you through the house and the grounds this week, in person or by live video.
+              We can walk you through the house and the grounds this week, in person or by live video.
             </p>
             <div className="film-modal__end-actions">
               <button type="button" className="btn btn--accent btn--large" onClick={book}>

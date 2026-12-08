@@ -290,7 +290,15 @@ export type SiteConfig = {
     videoSrcMobile: string;
     poster: string;
     facts: { value: string; label: string }[];
-    plan: { front: string; house: string; rear: string; beyond: string; note: string };
+    plan: {
+      front: string;
+      house: string;
+      rear: string;
+      beyond: string;
+      note: string;
+      /** One per numbered area (front, house, rear, beyond), revealed on hover or tap. */
+      details?: { title: string; body: string; src: string; cta?: Cta }[];
+    };
     cards: { src: string; label: string; body: string }[];
     cta: Cta;
   };

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { site } from "@/site.config";
-import { bathsLabel, priceReduction } from "@/lib/format";
-import { Arrow, CtaLink } from "@/components/ui";
+import { bathsLabel } from "@/lib/format";
+import { CtaLink } from "@/components/ui";
 
 /** The request form's first question, answerable with one tap from the hero. */
 function quickStart() {
@@ -22,41 +22,41 @@ export function PlayIcon() {
 
 function HeroCard({ className = "" }: { className?: string }) {
   const qs = quickStart();
-  const { property } = site;
-  const reduction = priceReduction(property.previousPrice, property.price);
+  const { property, forms } = site;
   if (!qs) return null;
+  // Same step count as the form it opens, so the card reads as step one of it.
+  const steps = forms.request.questions.length + 2;
   return (
-    <aside className={`hero-card ${className}`} aria-label="Get the Owner's File">
-      <div className="hero-card__price">
-        <span className="hero-card__label">{property.status ?? "Offered at"}</span>
-        <strong>{property.price}</strong>
-        {reduction ? (
-          <span className="hero-card__was">
-            <s>{property.previousPrice}</s>
-            <em>{reduction} less</em>
-          </span>
-        ) : null}
-      </div>
-      <div className="hero-card__body">
+    <aside className={`hero-card ${className}`} aria-label={qs.card.eyebrow}>
+      <div className="hero-card__top">
         <p className="hero-card__eyebrow">{qs.card.eyebrow}</p>
-        <p className="hero-card__title">{qs.card.title}</p>
-        <p className="hero-card__question">{qs.question.question}</p>
-        <div className="hero-card__options">
-          {qs.question.options.map((option) => (
-            <a
-              key={option.label}
-              href="#enquire"
-              className="hero-card__option"
-              data-open-lead-form="request"
-              data-answer={`${qs.question.name}=${option.label}`}
-              data-location="hero-card"
-            >
-              <span>{option.label}</span>
-              <Arrow />
-            </a>
-          ))}
-        </div>
-        <p className="hero-card__fine">{qs.card.body}</p>
+        <p className="hero-card__step">1 / {steps}</p>
+      </div>
+      <div className="hero-card__bar" aria-hidden="true">
+        <span style={{ transform: `scaleX(${1 / steps})` }} />
+      </div>
+      <p className="hero-card__title">{qs.card.title}</p>
+      <p className="hero-card__question">{qs.question.question}</p>
+      <div className="hero-card__options">
+        {qs.question.options.map((option) => (
+          <a
+            key={option.label}
+            href="#enquire"
+            className="hero-card__option"
+            data-open-lead-form="request"
+            data-answer={`${qs.question.name}=${option.label}`}
+            data-location="hero-card"
+          >
+            <span>{option.label}</span>
+            <i aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+      <div className="hero-card__foot">
+        <span>{qs.card.body}</span>
+        <span className="hero-card__price">
+          {property.price}
+        </span>
       </div>
     </aside>
   );
@@ -85,7 +85,6 @@ export default function Hero() {
         <div className="hero__layout">
           <div className="hero__copy">
             <p className="hero__eyebrow hero-in" style={{ ["--i" as string]: 0 }}>
-              {property.status ? <span className="hero__status">{property.status}</span> : null}
               <span>{hero.eyebrow}</span>
             </p>
             <h1 className="hero__title">

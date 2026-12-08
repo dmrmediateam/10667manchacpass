@@ -5,6 +5,7 @@ import { fullAddress, priceReduction, telHref } from "@/lib/format";
 import { CtaLink, MailIcon, PhoneIcon, Title } from "@/components/ui";
 import LeadForm from "@/components/LeadForm";
 import LandVideo from "@/components/LandVideo";
+import SitePlan from "@/components/SitePlan";
 import { PlayIcon } from "@/components/Hero";
 import type { TitleLine } from "@/lib/types";
 
@@ -140,81 +141,6 @@ export function Film() {
 }
 
 /** The lot, redrawn from the builder's site plan: long and deep, house at the cul-de-sac end. */
-function SitePlan() {
-  const plan = site.land?.plan;
-  if (!plan) return null;
-  const legend = [plan.front, plan.house, plan.rear, plan.beyond];
-  return (
-    <figure className="siteplan" data-reveal="fade">
-      <svg viewBox="0 0 1100 300" className="siteplan__svg" role="img" aria-label="Simplified site plan of the five-acre lot">
-        <defs>
-          <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="10" className="siteplan__hatch" />
-          </pattern>
-        </defs>
-        {/* Community woods beyond the rear line */}
-        <rect x="968" y="18" width="126" height="264" fill="url(#hatch)" className="siteplan__woods" />
-        {Array.from({ length: 14 }, (_, i) => (
-          <circle
-            key={i}
-            cx={992 + (i % 3) * 38 + (Math.floor(i / 3) % 2) * 16}
-            cy={40 + Math.floor(i / 3) * 52}
-            r={13}
-            className="siteplan__tree"
-          />
-        ))}
-        {/* Lot outline */}
-        <path className="siteplan__lot" d="M78 40 L960 40 L960 262 L34 262 Z" pathLength={1} />
-        {/* Setback */}
-        <path className="siteplan__setback" d="M96 56 L944 56 L944 246 L62 246 Z" />
-        {/* Mown lawn bands */}
-        {[300, 420, 540, 660, 780, 900].map((x) => (
-          <line key={x} x1={x} y1="60" x2={x} y2="242" className="siteplan__mow" />
-        ))}
-        {/* Drive and cul-de-sac */}
-        <path className="siteplan__drive" d="M18 292 C 70 270, 92 248, 120 222 S 170 190, 190 182" />
-        <circle cx="10" cy="296" r="30" className="siteplan__culdesac" />
-        {/* Residence: L-shaped house around the pool courtyard */}
-        <g className="siteplan__house">
-          <path d="M120 118 h120 v34 h-46 v96 h-74 Z" />
-          <rect x="196" y="160" width="40" height="24" className="siteplan__pool" />
-          <rect x="196" y="190" width="16" height="16" className="siteplan__pool" />
-          <rect x="246" y="196" width="52" height="40" />
-        </g>
-        {/* Markers */}
-        {[
-          [34, 262],
-          [210, 128],
-          [600, 150],
-          [1030, 150],
-        ].map(([x, y], i) => (
-          <g key={i} className="siteplan__marker" transform={`translate(${x} ${y})`}>
-            <circle r="15" />
-            <text y="5" textAnchor="middle">
-              {i + 1}
-            </text>
-          </g>
-        ))}
-        <g className="siteplan__north" transform="translate(560 286)">
-          <text textAnchor="middle">5 ACRES · LARGEST LOT IN THE LANDING</text>
-        </g>
-      </svg>
-      <ol className="siteplan__legend">
-        {legend.map((item, i) => (
-          <li key={item}>
-            <span>{i + 1}</span>
-            {item}
-          </li>
-        ))}
-      </ol>
-      <figcaption className="fig">
-        <span>Fig. 02</span>
-        {plan.note}
-      </figcaption>
-    </figure>
-  );
-}
-
 export function Land() {
   const { land } = site;
   if (!land) return null;
@@ -543,7 +469,7 @@ export function Enquire() {
               </a>
               <a className="btn btn--outline-ink" href={`mailto:${agent.email}`} data-location="agent-card">
                 <MailIcon />
-                <span>Email Calvin</span>
+                <span>Email</span>
               </a>
             </div>
           </article>
