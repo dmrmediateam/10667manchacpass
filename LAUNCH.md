@@ -24,7 +24,7 @@ own brand, sections and stylesheet (see "What's different" below).
    and the upgrade record. All of these are in `_intake/Documents` and the amenities PDF. Either
    Calvin attaches them when he replies, or we put a link in the autoresponder.
 3. **Domain:** set `siteUrl` in `site.config.ts` (currently the placeholder
-   `https://10667-manchac-pass.vercel.app`).
+   `https://10667manchacpass.vercel.app`).
 4. **Tracking IDs:** none set yet. Add GTM (or the Meta pixel, Google Ads ID and lead label,
    and Clarity) in `site.config.ts` → `tracking`.
 

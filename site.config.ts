@@ -84,7 +84,7 @@ const at = (src: string) => {
 };
 
 export const site: SiteConfig = {
-  siteUrl: "https://10667-manchac-pass.vercel.app",
+  siteUrl: "https://10667manchacpass.vercel.app",
   brand: {
     wordmark: "Manchac Pass",
     credit: { label: "A DMR Media Production", href: "https://dmrmedia.org" },
