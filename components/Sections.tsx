@@ -522,7 +522,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer__legal">
-          {property.mlsNumber ? <p>MLS #{property.mlsNumber}</p> : null}
+          {property.mlsNumber ? <p>MLS# {property.mlsNumber}</p> : null}
           {footer.disclosures.map((line) => (
             <p key={line}>{line}</p>
           ))}

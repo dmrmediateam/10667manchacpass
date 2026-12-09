@@ -128,6 +128,7 @@ export const site: SiteConfig = {
     lotSize: "5 acres, including a separate 0.51-acre lot",
     yearBuilt: 2013,
     type: "Single-Family Residence",
+    mlsNumber: "2026014227",
   },
   agent: {
     name: "Calvin A. Clement",
@@ -455,6 +456,7 @@ export const site: SiteConfig = {
           ["Electric", "About $575 a month on average"],
           ["Taxes", "On request"],
           ["Status", "Active"],
+          ["MLS#", "2026014227"],
           ["Showings", "By appointment"],
         ],
       },

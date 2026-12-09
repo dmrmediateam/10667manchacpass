@@ -3576,6 +3576,12 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .footer__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
+  }
+
   .footer {
     padding-bottom: 120px;
   }
