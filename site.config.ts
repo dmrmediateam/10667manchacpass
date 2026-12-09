@@ -137,6 +137,7 @@ export const site: SiteConfig = {
     phoneDisplay: "(225) 445-4152",
     phone: "+12254454152",
     email: "Calvin@PennantRealEstate.com",
+    photoSrc: "/images/agent/calvin-clement-portrait.jpg",
     bio:
       "Calvin represents the estate personally and knows it from the workshop to the bayou launch. Ask him anything about the house, the land or the neighborhood.",
     highlights: [

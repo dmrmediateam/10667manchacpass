@@ -46,9 +46,7 @@ The brochure ("10667 Manchac Pass Amenities.pdf") fills everything else.
 6. **"Fewer than 1% of buildings"** is attributed to the builder on the page, not stated as fact.
 7. **MLS# 2026014227** comes from the public listings (The Advocate, eXp Realty), not from Calvin.
    Confirm it. Taxes still show "On request".
-8. **Headshot** (`public/images/agent/`, then `agent.photoSrc`): the card shows "CC" initials
-   until we have one. A Pennant logo file is optional.
-9. **Full-resolution twilight shot.** The hero (`front-elevation-dusk`) came in at 1448×1086.
+8. **Full-resolution twilight shot.** The hero (`front-elevation-dusk`) came in at 1448×1086.
    The photographer's full-size export will look sharper on large screens.
 
 ## What's on the page
