@@ -12,3 +12,4 @@ _intake/
 
 # Browser review screenshots
 .playwright-mcp/
+.vercel
