@@ -2,6 +2,7 @@ import Image from "next/image";
 import { site } from "@/site.config";
 import { bathsLabel } from "@/lib/format";
 import { CtaLink } from "@/components/ui";
+import HeroVideo from "@/components/HeroVideo";
 
 /** The request form's first question, answerable with one tap from the hero. */
 function quickStart() {
@@ -79,6 +80,7 @@ export default function Hero() {
       <section className="hero" id="top">
         <div className="hero__media" aria-hidden="true">
           <Image src={hero.imageSrc} alt="" fill priority sizes="100vw" className="hero__image" />
+          {hero.videoSrc ? <HeroVideo src={hero.videoSrc} srcMobile={hero.videoSrcMobile} /> : null}
         </div>
         <div className="hero__shade" />
 

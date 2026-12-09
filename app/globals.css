@@ -729,6 +729,25 @@ button {
   animation: settle 16s var(--ease) both;
 }
 
+/* Sits on the photo, invisible until frames are actually playing, then
+   crossfades in. The photo underneath is the fallback for every visitor the
+   video skips (reduced motion, data saver, slow connections). */
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s var(--ease);
+}
+
+.hero__video.is-playing {
+  opacity: 1;
+}
+
 @keyframes settle {
   from {
     transform: scale(1.09);
@@ -3783,7 +3802,7 @@ button {
   .hero__shade {
     background:
       linear-gradient(0deg, rgba(9, 11, 8, 0.94) 0%, rgba(9, 11, 8, 0.6) 46%, rgba(9, 11, 8, 0.1) 72%),
-      linear-gradient(180deg, rgba(9, 11, 8, 0.6) 0%, rgba(9, 11, 8, 0) 22%);
+      linear-gradient(180deg, rgba(9, 11, 8, 0.78) 0%, rgba(9, 11, 8, 0.35) 12%, rgba(9, 11, 8, 0) 26%);
   }
 
   .hero__layout {

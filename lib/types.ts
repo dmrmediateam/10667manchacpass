@@ -187,6 +187,8 @@ export type SiteConfig = {
     imageSrc: string;
     /** Optional looping background video; the image is its poster. */
     videoSrc?: string;
+    /** Portrait cut for phones; falls back to videoSrc. */
+    videoSrcMobile?: string;
     ctas: [Cta, Cta?];
   };
   /** Gallery indexes shown in the auto-scrolling strip under the hero. */

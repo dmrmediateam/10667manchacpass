@@ -161,6 +161,10 @@ export const site: SiteConfig = {
     lead:
       "A five-acre waterfront estate in the City of St. George, with twenty acres of community woods past the back line and a private launch onto Bayou Manchac.",
     imageSrc: p("front-elevation-dusk"),
+    // 12 s loop cut from the film. It opens and closes on the twilight photo
+    // above, so the fade from photo to video and the loop point are seamless.
+    videoSrc: "/videos/hero-loop.mp4",
+    videoSrcMobile: "/videos/hero-loop-mobile.mp4",
     ctas: [
       { label: "Book a Private Tour", form: "showing", location: "hero" },
       { label: "Get the Owner's File", form: "request", location: "hero" },
