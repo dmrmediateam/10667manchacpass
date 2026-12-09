@@ -10,7 +10,6 @@ import FilmModal from "@/components/FilmModal";
 import ExitIntent from "@/components/ExitIntent";
 import {
   Craft,
-  Day,
   Enquire,
   Film,
   Footer,
@@ -81,7 +80,6 @@ export default function Page() {
         <Overview />
         <Film />
         <Land />
-        <Day />
         <Gallery />
         <Rooms />
         <OwnersFile />

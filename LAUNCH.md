@@ -28,6 +28,33 @@ own brand, sections and stylesheet (see "What's different" below).
 4. **Tracking IDs:** none set yet. Add GTM (or the Meta pixel, Google Ads ID and lead label,
    and Clarity) in `site.config.ts` → `tracking`.
 
+## Lead emails going to spam (fix before ads go live)
+
+The Dec 9 test lead landed in spam. Cause: **dmrmedia.org has no email authentication at
+all.** Checked Dec 9: no SPF, no DKIM (neither SendGrid nor Google Workspace) and no DMARC.
+SendGrid is sending "from team@dmrmedia.org" and Gmail cannot verify it, so it is treated as
+possible spoofing. Every DMR site sending from that address has the same problem. DNS is at
+Namecheap (registrar-servers.com); mail is Google Workspace.
+
+1. **SendGrid domain authentication.** SendGrid → Settings → Sender Authentication →
+   Authenticate Your Domain → DNS host Namecheap → domain `dmrmedia.org`, automated security on.
+   It gives three CNAMEs (`em####`, `s1._domainkey`, `s2._domainkey`). Add them in Namecheap →
+   Advanced DNS (Host is just the part before `.dmrmedia.org`), then click Verify in SendGrid.
+2. **SPF.** Namecheap TXT, host `@`: `v=spf1 include:_spf.google.com ~all`.
+   SendGrid's SPF rides on the `em####` CNAME, so the root record only needs Google.
+3. **Google Workspace DKIM.** Admin console → Apps → Google Workspace → Gmail → Authenticate
+   email → Generate new record, add the `google._domainkey` TXT, then Start authentication.
+4. **DMARC.** Namecheap TXT, host `_dmarc`: `v=DMARC1; p=none; rua=mailto:team@dmrmedia.org`.
+   Start at `p=none`; tighten later once reports look clean.
+5. **SendGrid → Settings → Tracking → Click Tracking: off.** It rewrites the Call and Email
+   buttons into sendgrid.net redirect links, which look like phishing in an alert email.
+6. **Optional, recommended:** once step 1 verifies, change `SENDGRID_FROM_EMAIL` in Vercel to
+   `leads@dmrmedia.org` (no mailbox needed) and redeploy, so the alert is not team@ emailing
+   team@. Mark the Dec 9 test "Not spam" in Gmail.
+
+DNS can take up to an hour. Then send another test (local, team-only) and check the headers
+show `spf=pass`, `dkim=pass` and `dmarc=pass`.
+
 ## Confirm with Calvin
 
 Rule (same as 389 Reservoir): where sources disagree, the page follows Calvin's Typeform (Dec 7 2026).
@@ -52,7 +79,7 @@ The brochure ("10667 Manchac Pass Amenities.pdf") fills everything else.
 ## What's on the page
 
 Hero (twilight photo; one-tap Owner's File card) → facts strip → ticker → The Estate → the film →
-The Land (aerial loop, interactive site plan, pond / trail / neighborhood aerial) → A Day Here →
+The Land (aerial loop, interactive site plan, pond / trail / neighborhood aerial) →
 The House (gallery, 56 photos) → four room features → Owner's File offer → Built Differently
 (systems and upgrade timeline) → builder quote → Details → Location → tour form with the agent
 card → footer.

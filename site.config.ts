@@ -172,7 +172,7 @@ export const site: SiteConfig = {
   },
   heroCard: {
     eyebrow: "The Owner's File",
-    title: "Site plan, room dimensions and utility history",
+    title: "Get the site plan, room dimensions and utility history",
     body: "Two taps and we send it. No obligation.",
     question: "timeline",
   },
@@ -284,33 +284,6 @@ export const site: SiteConfig = {
       },
     ],
     cta: { label: "Walk the grounds in person", form: "showing", location: "land" },
-  },
-  day: {
-    eyebrow: "A Day Here",
-    titleLines: [{ text: "A Saturday," }, { text: "start to finish", italic: true }],
-    moments: [
-      {
-        time: "Morning",
-        title: "Trail, kayak, first cast",
-        body: "Walk the neighborhood trails, launch a kayak from the backyard, or cast into the stocked pond before the day starts.",
-        src: a("pond-lawn"),
-        alt: "The pond beyond the lawn on a clear morning",
-      },
-      {
-        time: "Afternoon",
-        title: "Room to roam",
-        body: "Hit golf balls into open green space without fetching them, practice archery, ride the property by ATV, or take the boat out from the community launch.",
-        src: a("aerial-grounds"),
-        alt: "Aerial view of the grounds behind the house",
-      },
-      {
-        time: "Evening",
-        title: "Fire, pool, open sky",
-        body: "Kids on the zip line, dinner from the outdoor kitchen, the wood-burning fireplace lit, then the spa under the stars.",
-        src: p("outdoor-fireplace"),
-        alt: "Wood-burning fireplace on the covered patio",
-      },
-    ],
   },
   gallery: {
     eyebrow: "The House",
