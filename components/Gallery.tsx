@@ -106,7 +106,6 @@ export default function Gallery() {
       <div className="container gallery__head" data-reveal="up">
         <div>
           <p className="chapter">
-            <span className="chapter__n">IV</span>
             <span className="chapter__rule" aria-hidden="true" />
             <span className="chapter__label">{site.gallery.eyebrow}</span>
           </p>

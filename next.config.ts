@@ -8,14 +8,17 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/images/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+        // Photos and films keep their names when re-exported, so cache for a
+        // day and revalidate rather than pinning a stale file for a year.
+        source: "/:dir(images|videos)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
       {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
     ];

@@ -199,7 +199,7 @@ export type SiteConfig = {
     imageSrc: string;
     imageAlt: string;
     stats: Stat[];
-    highlights: { kicker: string; title: string; body: string }[];
+    highlights: { kicker?: string; title: string; body: string }[];
     cta: Cta;
   };
   gallery: {

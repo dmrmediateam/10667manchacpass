@@ -29,10 +29,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: site.seo.title,
     description: site.seo.description,
-    images: [{ url: site.seo.ogImage, width: 2000, height: 1333, alt: site.property.name }],
+    images: [{ url: site.seo.ogImage, width: 1200, height: 630, alt: `${site.property.name}, ${site.property.city}` }],
+    siteName: site.brand.wordmark,
+    locale: "en_US",
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: site.seo.title, description: site.seo.description },
+  twitter: {
+    card: "summary_large_image",
+    title: site.seo.title,
+    description: site.seo.description,
+    images: [site.seo.ogImage],
+  },
   robots: { index: site.seo.index, follow: site.seo.index },
 };
 

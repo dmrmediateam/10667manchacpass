@@ -18,10 +18,9 @@ import type { TitleLine } from "@/lib/types";
    captions in mono, photographs doing the talking.
    ========================================================================== */
 
-function Chapter({ n, label }: { n: string; label: string }) {
+function Chapter({ label }: { label: string }) {
   return (
     <p className="chapter">
-      <span className="chapter__n">{n}</span>
       <span className="chapter__rule" aria-hidden="true" />
       <span className="chapter__label">{label}</span>
     </p>
@@ -36,10 +35,9 @@ function Heading({ lines, className = "" }: { lines: TitleLine[]; className?: st
   );
 }
 
-function Fig({ n, children }: { n: string; children: React.ReactNode }) {
+function Fig({ children }: { children: React.ReactNode }) {
   return (
     <figcaption className="fig">
-      <span>Fig. {n}</span>
       {children}
     </figcaption>
   );
@@ -67,7 +65,7 @@ export function Overview() {
   return (
     <section className="overview light" id="overview">
       <div className="container">
-        <Chapter n="I" label={overview.eyebrow} />
+        <Chapter label={overview.eyebrow} />
         <div className="overview__head">
           <Heading lines={overview.titleLines} className="overview__title" />
           <p className="overview__lede" data-reveal="up">
@@ -82,14 +80,14 @@ export function Overview() {
                 <Image src={overview.imageSrc} alt={overview.imageAlt} fill sizes="(max-width: 900px) 100vw, 60vw" />
               </div>
             </div>
-            <Fig n="01">{overview.imageAlt}</Fig>
+            <Fig>{overview.imageAlt}</Fig>
           </figure>
 
           <div className="overview__copy" data-reveal="up">
             <dl className="stats">
               {overview.stats.map((stat) => (
                 <div key={stat.label} className="stats__item">
-                  <dd {...(stat.count ? { "data-count": "" } : {})}>{stat.value}</dd>
+                  <dd>{stat.value}</dd>
                   <dt>{stat.label}</dt>
                 </div>
               ))}
@@ -102,7 +100,6 @@ export function Overview() {
         <ol className="highlights" data-stagger>
           {overview.highlights.map((h) => (
             <li key={h.title} className="highlight">
-              <span className="highlight__kicker">{h.kicker}</span>
               <h3>{h.title}</h3>
               <p>{h.body}</p>
             </li>
@@ -149,7 +146,7 @@ export function Land() {
       <LandVideo src={land.videoSrc} srcMobile={land.videoSrcMobile} poster={land.poster} />
       <div className="land__shade" />
       <div className="container land__inner">
-        <Chapter n="II" label={land.eyebrow} />
+        <Chapter label={land.eyebrow} />
         <div className="land__head">
           <Heading lines={land.titleLines} />
           <div data-reveal="up">
@@ -161,7 +158,7 @@ export function Land() {
         <dl className="land__facts" data-stagger>
           {land.facts.map((fact) => (
             <div key={fact.label}>
-              <dd data-count="">{fact.value}</dd>
+              <dd>{fact.value}</dd>
               <dt>{fact.label}</dt>
             </div>
           ))}
@@ -176,7 +173,6 @@ export function Land() {
                 <Image src={card.src} alt={card.label} fill sizes="(max-width: 900px) 100vw, 33vw" />
               </div>
               <figcaption>
-                <span className="land-card__n">0{i + 3}</span>
                 <strong>{card.label}</strong>
                 <span>{card.body}</span>
               </figcaption>
@@ -194,7 +190,7 @@ export function Day() {
   return (
     <section className="day light" aria-label={day.eyebrow}>
       <div className="container">
-        <Chapter n="III" label={day.eyebrow} />
+        <Chapter label={day.eyebrow} />
         <Heading lines={day.titleLines} className="day__title" />
         <ol className="day__grid" data-stagger>
           {day.moments.map((m) => (
@@ -216,7 +212,7 @@ export function Day() {
 export function Rooms() {
   return (
     <section className="rooms" aria-label="The rooms">
-      {site.splits.map((split, i) => (
+      {site.splits.map((split) => (
         <article
           key={split.imageSrc}
           className={`room room--${split.tone}${split.tone === "light" ? " light" : ""}${split.reverse ? " room--reverse" : ""}`}
@@ -228,9 +224,6 @@ export function Rooms() {
           </figure>
           <div className="room__content">
             <div className="room__inner" data-reveal="up">
-              <p className="room__index">
-                <span>{String(i + 1).padStart(2, "0")}</span> / {String(site.splits.length).padStart(2, "0")}
-              </p>
               <p className="eyebrow">{split.eyebrow}</p>
               <Heading lines={split.titleLines} />
               <p className="body-text">{split.body}</p>
@@ -257,13 +250,10 @@ export function OwnersFile() {
           <p className="owners__fine">Free. No obligation. Sent by the listing agent, not a call center.</p>
         </div>
         <ol className="owners__list" data-stagger>
-          {ownersFile.items.map((item, i) => (
+          {ownersFile.items.map((item) => (
             <li key={item.title}>
-              <span className="owners__tab">{String.fromCharCode(65 + i)}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
             </li>
           ))}
         </ol>
@@ -278,7 +268,7 @@ export function Craft() {
   return (
     <section className="craft light" aria-label={craft.eyebrow}>
       <div className="container">
-        <Chapter n="V" label={craft.eyebrow} />
+        <Chapter label={craft.eyebrow} />
         <div className="craft__grid">
           <div className="craft__copy">
             <Heading lines={craft.titleLines} />
@@ -298,7 +288,7 @@ export function Craft() {
             <div className="craft__frame">
               <Image src={craft.imageSrc} alt={craft.imageAlt} fill sizes="(max-width: 900px) 100vw, 40vw" />
             </div>
-            <Fig n="07">{craft.imageAlt}</Fig>
+            <Fig>{craft.imageAlt}</Fig>
           </figure>
         </div>
 
@@ -345,7 +335,7 @@ export function Specs() {
   return (
     <section className="specs light" id="details">
       <div className="container">
-        <Chapter n="VI" label={specs.eyebrow} />
+        <Chapter label={specs.eyebrow} />
         <div className="specs__head">
           <Heading lines={specs.titleLines} />
           <div className="specs__price" data-reveal="up">
@@ -392,7 +382,7 @@ export function Location() {
     <section className="location" id="location">
       <div className="container location__inner">
         <div className="location__copy" data-reveal="up">
-          <Chapter n="VII" label={location.eyebrow} />
+          <Chapter label={location.eyebrow} />
           <Heading lines={location.titleLines} />
           <p className="body-text">{location.body}</p>
           <ul className="location__nearby">

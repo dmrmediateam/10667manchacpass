@@ -7,7 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 import { CtaLink } from "@/components/ui";
 
 /* ==========================================================================
-   Fig. 02, the interactive site plan. Each numbered area (the cul-de-sac,
+   The interactive site plan. Each numbered area (the cul-de-sac,
    the house, the back lawn, the woods beyond) is a hover / tap target that
    lights up on the drawing and in the legend, and swaps the detail panel
    below: a photograph, a line of copy and a form CTA for that part of the
@@ -69,10 +69,6 @@ export default function SitePlan() {
         <path className="siteplan__lot" d="M78 40 L960 40 L960 262 L34 262 Z" pathLength={1} />
         {/* Setback */}
         <path className="siteplan__setback" d="M96 56 L944 56 L944 246 L62 246 Z" />
-        {/* Mown lawn bands */}
-        {[300, 420, 540, 660, 780, 900].map((x) => (
-          <line key={x} x1={x} y1="60" x2={x} y2="242" className="siteplan__mow" />
-        ))}
         {/* Drive and cul-de-sac */}
         <path className="siteplan__drive" d="M18 292 C 70 270, 92 248, 120 222 S 170 190, 190 182" />
         <circle cx="10" cy="296" r="30" className="siteplan__culdesac" />
@@ -142,9 +138,6 @@ export default function SitePlan() {
             <Image src={detail.src} alt={detail.title} fill sizes="(max-width: 900px) 100vw, 360px" />
           </div>
           <div className="siteplan__copy">
-            <p className="siteplan__n">
-              Area {String(active + 1).padStart(2, "0")} of {String(legend.length).padStart(2, "0")}
-            </p>
             <h3>{detail.title}</h3>
             <p>{detail.body}</p>
             {detail.cta ? <CtaLink cta={detail.cta} className="link-arrow" arrow /> : null}
@@ -153,7 +146,6 @@ export default function SitePlan() {
       ) : null}
 
       <figcaption className="fig">
-        <span>Fig. 02</span>
         {plan.note}
       </figcaption>
     </figure>

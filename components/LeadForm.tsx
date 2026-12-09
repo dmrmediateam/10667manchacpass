@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { site } from "@/site.config";
 import { getAttribution } from "@/lib/attribution";
 import { setUserData, trackEvent } from "@/lib/analytics";
@@ -41,9 +41,11 @@ function ScheduleStep({
   value: string;
   onChange: (value: string, complete: boolean) => void;
 }) {
-  // Only ever mounted after a click, so computing dates here cannot mismatch
-  // the server render.
-  const days = useMemo(() => upcomingDays(question.days), [question.days]);
+  // The inline tour form renders this step on the server, at build time. Work
+  // the dates out in the visitor's browser so "Today" is their today, and the
+  // static HTML never disagrees with the hydrated page.
+  const [days, setDays] = useState<string[] | null>(null);
+  useEffect(() => setDays(upcomingDays(question.days)), [question.days]);
   const [day, setDay] = useState(value.split(" — ")[0] ?? "");
   const [time, setTime] = useState(value.split(" — ")[1] ?? "");
 
@@ -55,8 +57,9 @@ function ScheduleStep({
 
   return (
     <>
-      <div className="lead-form__days" role="group" aria-label="Day">
-        {days.map((d) => {
+      <div className="lead-form__days" role="group" aria-label="Day" aria-busy={!days}>
+        {(days ?? Array.from({ length: question.days + 1 }, (_, i) => `slot-${i}`)).map((d) => {
+          if (!days) return <span key={d} className="lead-form__day is-placeholder" aria-hidden="true" />;
           const [top, bottom] = d.split(" · ");
           return (
             <button
@@ -321,7 +324,7 @@ export default function LeadForm({
 
           {onNameStep ? (
             <>
-              <p className="lead-form__question">Almost there. What&apos;s your name?</p>
+              <p className="lead-form__question">What&apos;s your name?</p>
               <label className="field">
                 <span>Full name</span>
                 <input

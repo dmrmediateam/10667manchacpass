@@ -74,7 +74,7 @@ const images: GalleryImage[] = [
   { src: a("pond-aerial"), label: "Stocked Fishing Pond", category: "Community" },
   { src: a("pond-lawn"), label: "Pond Beyond The Lawn", category: "Community" },
   { src: a("nature-trail"), label: "Private Nature Trail", category: "Community" },
-  { src: a("boat-launch"), label: "Boat Launch On Bayou Manchac", category: "Community" },
+  { src: a("the-landing-aerial"), label: "The Landing From Above", category: "Community" },
 ];
 
 const at = (src: string) => {
@@ -102,7 +102,7 @@ export const site: SiteConfig = {
     title: "10667 Manchac Pass Ave · 5-Acre Waterfront Estate · Baton Rouge, LA",
     description:
       "The Original Modern Farmhouse: 5 beds, 5.5 baths and 4,848 sq ft on five private waterfront acres in the gated Landing at Mallard Lakes. Offered at $2,495,000.",
-    ogImage: p("front-elevation-dusk"),
+    ogImage: "/images/og.jpg",
     index: true,
   },
   tracking: {
@@ -156,7 +156,7 @@ export const site: SiteConfig = {
   hero: {
     eyebrow: "The Landing at Mallard Lakes · Baton Rouge",
     titleLines: [{ text: "The Original" }, { text: "Modern Farmhouse", italic: true }],
-    subline: "Five private acres · Gated cul-de-sac · Built by its builder, for himself",
+    subline: "Five private acres · Gated cul-de-sac · The builder's own home since 2013",
     lead:
       "A five-acre waterfront estate in the City of St. George, with twenty acres of community woods past the back line and a private launch onto Bayou Manchac.",
     imageSrc: p("front-elevation-dusk"),
@@ -187,28 +187,25 @@ export const site: SiteConfig = {
     lede:
       "The quiet of a country retreat without leaving Baton Rouge. Five waterfront acres at the end of a gated cul-de-sac, where deer and wild turkey cross the grounds and the city is minutes away.",
     body:
-      "Designed, built and refined over thirteen years by a third-generation master craftsman as his own home. Inside: 4,848 square feet of living space and roughly 7,600 under roof, reclaimed antique pine timbers, more than 4,000 square feet of antique pine floors, natural stone counters, and an upstairs entertainment wing over the pool. Outside: a resort-style pool and spa, an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
+      "Designed, built and refined over thirteen years by a third-generation master craftsman as his own home. Inside: 4,848 square feet of living space and roughly 7,600 under roof, reclaimed antique pine timbers, more than 4,000 square feet of antique pine floors, natural stone counters, and an upstairs entertainment wing over the pool. Outside: a pool and infinity-edge spa, an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
     imageSrc: p("great-room"),
     imageAlt: "Great room under reclaimed antique pine beams",
     stats: [
-      { value: "5", label: "Private acres", count: true },
-      { value: "4,848", label: "Living sq ft", count: true },
-      { value: "5", label: "Bedrooms", count: true },
-      { value: "5.5", label: "Baths", count: true },
+      { value: "5", label: "Private acres" },
+      { value: "4,848", label: "Living sq ft" },
+      { value: "5", label: "Bedrooms" },
+      { value: "5.5", label: "Baths" },
     ],
     highlights: [
       {
-        kicker: "01",
         title: "The largest lot in The Landing",
         body: "One gated street of 24 homesites. This is the biggest, at the quiet end of the cul-de-sac.",
       },
       {
-        kicker: "02",
-        title: "Built by its builder, for himself",
-        body: "A one-owner home whose systems and envelope were engineered with a retired NASA mechanical engineer.",
+        title: "The builder's own home",
+        body: "One owner since 2013. He designed the systems and the envelope with a retired NASA mechanical engineer.",
       },
       {
-        kicker: "03",
         title: "The woods start at the back line",
         body: "More than 20 acres of community land with trails, a stocked pond and a launch on Bayou Manchac.",
       },
@@ -254,13 +251,13 @@ export const site: SiteConfig = {
         },
         {
           title: "House, pool courtyard and workshop",
-          body: "4,848 sq ft of living space wrapped around a resort-style pool and spa, with an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
+          body: "4,848 sq ft of living space wrapped around a pool and infinity-edge spa, with an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
           src: p("pool-courtyard"),
           cta: { label: "Get the floor plan details", form: "request", location: "siteplan-house" },
         },
         {
           title: "Open lawn, deep acreage",
-          body: "The land runs deep behind the house: room to hit golf balls, practise archery or ride the property by ATV, with four acres of underground dog fencing.",
+          body: "The land runs deep behind the house: room to hit golf balls, practice archery or ride the property by ATV, with four acres of underground dog fencing.",
           src: a("aerial-grounds"),
           cta: { label: "Get the site plan and plat", form: "request", location: "siteplan-lawn" },
         },
@@ -276,16 +273,16 @@ export const site: SiteConfig = {
       { src: a("pond-aerial"), label: "Stocked fishing pond", body: "Mature bass, bream, sac-a-lait and catfish." },
       { src: a("nature-trail"), label: "Private nature trail", body: "Walking trails with direct access from the rear of the property." },
       {
-        src: a("boat-launch"),
-        label: "Launch on Bayou Manchac",
-        body: "Boat access to the Amite River, the Diversion Canal, Lake Maurepas and beyond.",
+        src: a("the-landing-aerial"),
+        label: "The Landing from above",
+        body: "The whole neighborhood sits inside the woods. From the community launch, boats reach the Amite River, the Diversion Canal and Lake Maurepas.",
       },
     ],
     cta: { label: "Walk the grounds in person", form: "showing", location: "land" },
   },
   day: {
     eyebrow: "A Day Here",
-    titleLines: [{ text: "Mornings on the water," }, { text: "evenings by the fire", italic: true }],
+    titleLines: [{ text: "A Saturday," }, { text: "start to finish", italic: true }],
     moments: [
       {
         time: "Morning",
@@ -297,7 +294,7 @@ export const site: SiteConfig = {
       {
         time: "Afternoon",
         title: "Room to roam",
-        body: "Hit golf balls into open green space without fetching them, practise archery, ride the property by ATV, or take the boat out from the community launch.",
+        body: "Hit golf balls into open green space without fetching them, practice archery, ride the property by ATV, or take the boat out from the community launch.",
         src: a("aerial-grounds"),
         alt: "Aerial view of the grounds behind the house",
       },
@@ -343,7 +340,7 @@ export const site: SiteConfig = {
       eyebrow: "The Primary Suite",
       titleLines: [{ text: "A suite built" }, { text: "around the bath", italic: true }],
       body:
-        "A spa-style bath with a custom marble shower, a freestanding Neptune soaking tub, garden doors and his and hers vanities, plus a closet designed and installed by Inspired Closets in 2024.",
+        "A primary bath with a custom marble shower, a freestanding Neptune soaking tub, garden doors and his and hers vanities, plus a closet designed and installed by Inspired Closets in 2024.",
       imageSrc: p("soaking-tub"),
       imageAlt: "Primary bath with freestanding soaking tub and garden doors",
       cta: { label: "Book a private tour", form: "showing", location: "primary-suite" },
@@ -352,7 +349,7 @@ export const site: SiteConfig = {
     },
     {
       eyebrow: "Upstairs",
-      titleLines: [{ text: "Game day," }, { text: "already planned", italic: true }],
+      titleLines: [{ text: "A bar upstairs," }, { text: "over the pool", italic: true }],
       body:
         "The upstairs entertainment wing looks over the pool from its own balcony. A full bar with a half kitchen, a Scotsman commercial ice machine that makes 227 pounds a day, a Bev-Air keg cooler, an office or guest suite, and a full bath.",
       imageSrc: p("game-room"),
@@ -362,7 +359,7 @@ export const site: SiteConfig = {
     },
     {
       eyebrow: "Outdoor Living",
-      titleLines: [{ text: "Made for the people" }, { text: "you gather", italic: true }],
+      titleLines: [{ text: "Pool, spa" }, { text: "and an outdoor kitchen", italic: true }],
       body:
         "An 850-square-foot pool and an infinity-edge spa set in about 2,800 square feet of decking, an outdoor kitchen under a timber-framed courtyard, fire pit areas and a raised vegetable garden. Pool and spa run from your phone.",
       imageSrc: p("pool-courtyard"),
@@ -374,7 +371,7 @@ export const site: SiteConfig = {
   ],
   ownersFile: {
     eyebrow: "The Owner's File",
-    titleLines: [{ text: "What serious buyers" }, { text: "ask for first", italic: true }],
+    titleLines: [{ text: "The paperwork," }, { text: "before the second visit", italic: true }],
     body: "We send the documents buyers usually request before a second visit, so you can weigh the estate properly from wherever you are.",
     items: [
       { title: "Site plan and recorded plat", body: "Lot lines, setbacks and drainage servitudes for all five acres." },
@@ -387,7 +384,7 @@ export const site: SiteConfig = {
   },
   craft: {
     eyebrow: "Built Differently",
-    titleLines: [{ text: "Engineered the way" }, { text: "few houses are", italic: true }],
+    titleLines: [{ text: "Designed with" }, { text: "a NASA engineer", italic: true }],
     body:
       "The mechanical systems, insulation and thermal envelope were engineered by a retired NASA mechanical engineer. The builder describes it as a mechanically high-performance structure, a method he puts at fewer than 1% of buildings. In South Louisiana, the house holds indoor humidity near 45%.",
     pillars: [
@@ -421,7 +418,7 @@ export const site: SiteConfig = {
   },
   specs: {
     eyebrow: "The Details",
-    titleLines: [{ text: "Every number," }, { text: "in one place", italic: true }],
+    titleLines: [{ text: "Specifications" }, { text: "and running costs", italic: true }],
     groups: [
       {
         title: "Interior",
@@ -451,7 +448,6 @@ export const site: SiteConfig = {
         title: "Financials",
         rows: [
           ["List price", "$2,495,000"],
-          ["Previously", "$2,695,000"],
           ["HOA", "$855, billed twice a year"],
           ["Electric", "About $575 a month on average"],
           ["Taxes", "On request"],
@@ -466,14 +462,14 @@ export const site: SiteConfig = {
   },
   location: {
     eyebrow: "Location",
-    titleLines: [{ text: "Country quiet," }, { text: "city minutes", italic: true }],
+    titleLines: [{ text: "In the City" }, { text: "of St. George", italic: true }],
     body:
-      "In the City of St. George, minutes from Woman's Hospital, with easy access to Baton Rouge's premier private schools and the amenities of Ascension Parish. Gated, at the end of a one-street neighborhood, with the bayou at its back.",
+      "In the City of St. George, minutes from Woman's Hospital, with easy access to Baton Rouge's private schools and the amenities of Ascension Parish. Gated, at the end of a one-street neighborhood, with the bayou at its back.",
     mapQuery: "10667 Manchac Pass Ave, Baton Rouge, LA 70817",
     distances: [],
     nearby: [
       "Woman's Hospital, minutes away",
-      "Premier private schools",
+      "Baton Rouge private schools",
       "Ascension Parish shopping and dining",
       "Bayou Manchac, the Amite River and Lake Maurepas by boat",
     ],
@@ -485,7 +481,7 @@ export const site: SiteConfig = {
       "Five acres don't fit in a listing photo. We'll walk you through the house, the grounds and the trail toward the bayou, in person or on a live video call if you're relocating.",
   },
   finalCta: {
-    titleLines: [{ text: "Take the" }, { text: "next step", italic: true }],
+    titleLines: [{ text: "Come see" }, { text: "the land", italic: true }],
     body: "Private tours are available this week.",
   },
   forms: {

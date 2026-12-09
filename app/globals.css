@@ -932,7 +932,7 @@ button {
 .hero-card__options {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 0;
 }
 
 .hero-card__option {
@@ -1434,11 +1434,7 @@ button {
   padding: clamp(20px, 3vw, 40px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background:
-    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 48px 48px,
-    var(--canvas-2);
-  background-blend-mode: normal;
+  background: var(--canvas-2);
 }
 
 .siteplan__svg {
@@ -2035,7 +2031,7 @@ button {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 45vw), 1fr));
   align-content: start;
-  gap: 8px;
+  gap: 0;
   padding: 8px;
   overflow-y: auto;
 }
@@ -2241,8 +2237,7 @@ button {
 
 .owners__list li {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 20px;
+  gap: 0;
   padding: 28px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -2888,7 +2883,7 @@ button {
 
 .lead-form__days {
   display: flex;
-  gap: 8px;
+  gap: 0;
   margin: 0 -4px;
   padding: 4px;
   overflow-x: auto;
@@ -2912,6 +2907,10 @@ button {
   transition:
     border-color 0.3s,
     background-color 0.3s;
+}
+
+.lead-form__day.is-placeholder {
+  opacity: 0.35;
 }
 
 .lead-form__day span {
@@ -3445,7 +3444,8 @@ button {
   .craft__grid,
   .location__inner,
   .enquire__inner {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) so a wide child (the day scroller) can't stretch the column. */
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .overview__head {

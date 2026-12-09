@@ -33,18 +33,19 @@ own brand, sections and stylesheet (see "What's different" below).
 Rule (same as 389 Reservoir): where sources disagree, the page follows Calvin's Typeform (Dec 7 2026).
 The brochure ("10667 Manchac Pass Amenities.pdf") fills everything else.
 
-1. **Price: $2,495,000** (Typeform). The brochure says $2,695,000, so the page shows
-   "Price Improved" with $2,695,000 struck through and "$200,000 less". Confirm the reduction
-   is official and that he's happy to advertise it. If not, remove `previousPrice` and `status`.
-2. **Baths: 5.5** (brochure). The Typeform says 5, probably because the field took whole numbers only.
+1. **Price: $2,495,000** (Typeform). The brochure says $2,695,000, so the Details section shows
+   $2,695,000 struck through, once. Confirm the reduction is official and that he's happy to
+   advertise it. If not, remove `previousPrice`.
+2. **Baths: 5.5** (brochure). The Typeform says 5, probably because the field took whole numbers
+   only, and the eXp Realty syndication says 6. Confirm.
 3. **Living area: 4,848 sq ft** (Typeform; it also appears in his film). The brochure says ~5,000,
    with ~7,600 under roof.
 4. **Land:** "5 acres, including a separate 0.51-acre lot", from the brochure body copy. The
    brochure's opening line reads as if the 0.51 acre might be extra. Confirm which.
 5. **Generator "installed in 2026"** and the 2024 closet are taken as written.
 6. **"Fewer than 1% of buildings"** is attributed to the builder on the page, not stated as fact.
-7. **Taxes and MLS #** show "Ask Calvin" / are hidden. Send them if he wants them shown
-   (`property.mlsNumber`, specs Financials).
+7. **MLS# 2026014227** comes from the public listings (The Advocate, eXp Realty), not from Calvin.
+   Confirm it. Taxes still show "On request".
 8. **Headshot** (`public/images/agent/`, then `agent.photoSrc`): the card shows "CC" initials
    until we have one. A Pennant logo file is optional.
 9. **Full-resolution twilight shot.** The hero (`front-elevation-dusk`) came in at 1448×1086.
@@ -52,11 +53,11 @@ The brochure ("10667 Manchac Pass Amenities.pdf") fills everything else.
 
 ## What's on the page
 
-Hero (twilight photo; one-tap Owner's File card with the price change) → facts strip → ticker →
-I The Estate → the film → II The Land (aerial loop, site plan drawing, pond/trail/boat launch) →
-III A Day Here → IV The House (gallery, 56 photos) → four room features → Owner's File offer →
-V Built Differently (systems and upgrade timeline) → builder quote → VI Details → VII Location →
-tour form with the agent card → footer.
+Hero (twilight photo; one-tap Owner's File card) → facts strip → ticker → The Estate → the film →
+The Land (aerial loop, interactive site plan, pond / trail / neighborhood aerial) → A Day Here →
+The House (gallery, 56 photos) → four room features → Owner's File offer → Built Differently
+(systems and upgrade timeline) → builder quote → Details → Location → tour form with the agent
+card → footer.
 
 Conversion paths: hero card (opens the form on step 2), tour and Owner's File CTAs in every
 section, a tour prompt when the film ends, a desktop exit prompt (once per session, after 15s,
