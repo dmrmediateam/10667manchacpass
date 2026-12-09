@@ -14,7 +14,7 @@ own brand, sections and stylesheet (see "What's different" below).
    | `SENDGRID_API_KEY` | DMR SendGrid key |
    | `SENDGRID_FROM_EMAIL` | verified sender |
    | `LEAD_NOTIFY_EMAIL` | `Calvin@PennantRealEstate.com,` + the DMR inbox |
-   | `LEAD_AUTORESPONDER` | `1` (optional) |
+   | `LEAD_AUTORESPONDER` | leave unset: no automatic email to leads (decided Dec 9) |
    | `LEAD_WEBHOOK_URL` | optional (Close / Zapier) |
    | `TWILIO_*` | optional, SMS to Calvin for speed-to-lead |
 
