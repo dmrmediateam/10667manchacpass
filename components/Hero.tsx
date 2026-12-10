@@ -80,7 +80,14 @@ export default function Hero() {
       <section className="hero" id="top">
         <div className="hero__media" aria-hidden="true">
           <Image src={hero.imageSrc} alt="" fill priority sizes="100vw" className="hero__image" />
-          {hero.videoSrc ? <HeroVideo src={hero.videoSrc} srcMobile={hero.videoSrcMobile} /> : null}
+          {hero.videoSrc ? (
+            <HeroVideo
+              src={hero.videoSrc}
+              srcMobile={hero.videoSrcMobile}
+              srcAv1={hero.videoSrcAv1}
+              srcMobileAv1={hero.videoSrcMobileAv1}
+            />
+          ) : null}
         </div>
         <div className="hero__shade" />
 

@@ -189,6 +189,9 @@ export type SiteConfig = {
     videoSrc?: string;
     /** Portrait cut for phones; falls back to videoSrc. */
     videoSrcMobile?: string;
+    /** AV1 encodes of the same loops, used when the browser can decode AV1. */
+    videoSrcAv1?: string;
+    videoSrcMobileAv1?: string;
     ctas: [Cta, Cta?];
   };
   /** Gallery indexes shown in the auto-scrolling strip under the hero. */

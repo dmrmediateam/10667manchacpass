@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 type Connection = { saveData?: boolean; effectiveType?: string };
 
+// AV1 Main profile, level 4.0, 8-bit: covers both the 1080p and phone cuts.
+const AV1 = 'video/mp4; codecs="av01.0.08M.08"';
+
 /**
  * Silent loop behind the hero. The twilight photo stays the LCP image: the
  * video is only requested once the page has loaded and gone idle, then fades
@@ -11,11 +14,23 @@ type Connection = { saveData?: boolean; effectiveType?: string };
  * stuttering frame. The loop opens and closes on that same photo, which makes
  * both the fade-in and the loop point invisible.
  *
- * Phones get a 0.9 MB portrait cut. Reduced-motion, data-saver and 2G/3G
+ * Browsers that decode AV1 get the AV1 files (sharper at a smaller size:
+ * 2.5 MB desktop, 0.9 MB phone); the rest get H.264 (4.0 MB / 1.6 MB).
+ * Phones get a portrait cut. Reduced-motion, data-saver and 2G/3G
  * visitors keep the photo. It pauses whenever the hero is off screen or the
  * tab is hidden, so it never costs battery behind the rest of the page.
  */
-export default function HeroVideo({ src, srcMobile }: { src: string; srcMobile?: string }) {
+export default function HeroVideo({
+  src,
+  srcMobile,
+  srcAv1,
+  srcMobileAv1,
+}: {
+  src: string;
+  srcMobile?: string;
+  srcAv1?: string;
+  srcMobileAv1?: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [source, setSource] = useState<string | null>(null);
 
@@ -26,7 +41,13 @@ export default function HeroVideo({ src, srcMobile }: { src: string; srcMobile?:
     if (reduced || slow) return;
 
     const phone = window.matchMedia("(max-width: 767px), (orientation: portrait) and (max-width: 1024px)").matches;
-    const pick = () => setSource(phone && srcMobile ? srcMobile : src);
+    const av1 = document.createElement("video").canPlayType(AV1) !== "";
+    const pick = () =>
+      setSource(
+        phone && srcMobile
+          ? (av1 && srcMobileAv1) || srcMobile
+          : (av1 && srcAv1) || src,
+      );
 
     let idle: number | undefined;
     const schedule = () => {
@@ -42,7 +63,7 @@ export default function HeroVideo({ src, srcMobile }: { src: string; srcMobile?:
         window.clearTimeout(idle);
       }
     };
-  }, [src, srcMobile]);
+  }, [src, srcMobile, srcAv1, srcMobileAv1]);
 
   useEffect(() => {
     const video = ref.current;
