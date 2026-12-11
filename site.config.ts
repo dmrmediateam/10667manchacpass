@@ -159,7 +159,7 @@ export const site: SiteConfig = {
     titleLines: [{ text: "The Original" }, { text: "Modern Farmhouse", italic: true }],
     subline: "Five private acres · Gated community · The builder's own home since 2013",
     lead:
-      "A five-acre waterfront estate in a private gated community in Baton Rouge's City of St. George, with more than twenty acres of community woods out back and a private launch onto Bayou Manchac.",
+      "A five-acre waterfront estate in a private gated community in Baton Rouge's City of St. George, with about eighteen acres of community woods out back and a private launch onto Bayou Manchac.",
     imageSrc: p("front-elevation-dusk"),
     // 12 s loop cut from the film. It opens and closes on the twilight photo
     // above, so the fade from photo to video and the loop point are seamless.
@@ -185,7 +185,7 @@ export const site: SiteConfig = {
     "24 homesites on one gated street",
     "The builder's own residence since 2013",
     "Private boat launch on Bayou Manchac",
-    "20+ acres of community woods out back",
+    "18 acres of community woods out back",
     "50 kW whole-house generator",
     "Roofs replaced 2021 and 2023",
   ],
@@ -216,7 +216,7 @@ export const site: SiteConfig = {
       },
       {
         title: "The woods start at the back line",
-        body: "More than 20 acres of community land with trails, a stocked pond and a launch on Bayou Manchac.",
+        body: "About 18 acres of community land with trails, a stocked pond and a launch on Bayou Manchac.",
       },
     ],
     cta: { label: "Request the Owner's File", form: "request", location: "overview" },
@@ -232,15 +232,15 @@ export const site: SiteConfig = {
   },
   land: {
     eyebrow: "The Land",
-    titleLines: [{ text: "Five acres at the front." }, { text: "Twenty more behind.", italic: true }],
+    titleLines: [{ text: "Five acres at the front." }, { text: "Eighteen more behind.", italic: true }],
     body:
-      "The house sits at the cul-de-sac end of the largest lot in the neighborhood, and the land runs deep behind it. Past the rear line, more than twenty acres of wooded community land carry walking trails toward Bayou Manchac, where the neighborhood keeps a private boat launch and pier.",
+      "The house sits at the cul-de-sac end of the largest lot in the neighborhood, and the land runs deep behind it. Past the rear line, about eighteen acres of wooded community land carry walking trails toward Bayou Manchac, where the neighborhood keeps a private boat launch and pier.",
     videoSrc: "/videos/estate-loop.mp4",
     videoSrcMobile: "/videos/estate-loop-mobile.mp4",
     poster: "/videos/estate-loop-poster.jpg",
     facts: [
       { value: "5", label: "Private acres, plus an adjoining 0.51-acre lot by negotiation" },
-      { value: "20+", label: "Acres of community woods and trails" },
+      { value: "~18", label: "Acres of community woods and trails" },
       { value: "4", label: "Acres of underground dog fencing" },
       { value: "24", label: "Homesites behind one private gate" },
     ],
@@ -248,7 +248,7 @@ export const site: SiteConfig = {
       front: "Cul-de-sac",
       house: "Residence, pool courtyard & workshop",
       rear: "Open lawn & back acreage",
-      beyond: "Trail access to 20+ acres of community woods, the pond & Bayou Manchac",
+      beyond: "Trail access to ~18 acres of community woods, the pond & Bayou Manchac",
       note: "Drawn from the builder's site plan. Not a survey; ask for the recorded plat.",
       // Shown when a numbered area of the plan is hovered or tapped (same order as above).
       details: [
@@ -272,7 +272,7 @@ export const site: SiteConfig = {
         },
         {
           title: "Woods, pond and the bayou",
-          body: "Past the rear line, 20+ acres of community woods carry walking trails to a stocked pond and the neighborhood's private launch on Bayou Manchac.",
+          body: "Past the rear line, about 18 acres of community woods carry walking trails to a stocked pond and the neighborhood's private launch on Bayou Manchac.",
           src: a("nature-trail"),
           cta: { label: "Walk the grounds in person", form: "showing", location: "siteplan-woods" },
         },
@@ -485,21 +485,9 @@ export const site: SiteConfig = {
             { label: "Just exploring", disqualifies: true },
           ],
         },
-        {
-          kind: "choice",
-          name: "purchase",
-          label: "Purchase",
-          question: "How would you purchase?",
-          options: [
-            { label: "Cash" },
-            { label: "Pre-approved" },
-            { label: "Selling a home first" },
-            { label: "Not started yet", disqualifies: true },
-          ],
-        },
       ],
       contactQuestion: "Where should we send it?",
-      requirePhone: true,
+      requirePhone: false,
       messagePlaceholder: "Anything you'd like to know first? (optional)",
       submitLabel: "Send Me the Owner's File",
       successTitle: "It's on its way",

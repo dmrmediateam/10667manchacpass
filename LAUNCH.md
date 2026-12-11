@@ -67,11 +67,21 @@ show `spf=pass`, `dkim=pass` and `dmarc=pass`.
 - **Gated community** is pushed harder: hero eyebrow, ticker, overview, site plan, SEO title.
 - **Pool** reads "resort-style".
 
+Rick's replies (Dec 11):
+- Community land is **about 18 acres** (not 20+). Page updated. The brochure still says "more
+  than twenty acres" and "five private acres, including a separate 0.51 acre lot": tell Calvin.
+- Updated brochure ($2,495,000) is now `_intake/10667 Manchac Pass Amenities.pdf`.
+- Owner's File: Calvin prefers gated, defers to us. Form is now one tap (timeline) + name and
+  email, phone optional. Utility history will be a 6-month average from Rick.
+
 Still open:
-1. Rick: "20+" vs "more than 20 acres" of HOA land (page currently says 20+ / more than twenty).
-2. Rick's builder logo, for a "Built by" credit.
-3. A clean, readable version of the builder plan (`Exec PDD (version 1).pdf`).
-4. Owner's File delivery: download link vs. Calvin emailing it (see DMR's recommendation).
+1. Rick's logo (Ashlee is sending) for a "Built by" credit.
+2. Credit links: Ourso Designs (millwork/cabinetry), Inspired Closets, Andersen Windows. Need URLs.
+3. Floor plan: Rick wants a minimal plan showing the wings. Needs his floor plan file.
+   (`Exec PDD` is the Property Disclosure Document, not a plan; `room sizes.pdf` is partial.)
+4. Owner's File auto-delivery: build one PDF (plat, room sizes, restrictions x3, HOA, 6-month
+   utility average, upgrade record), then show/send the link on submit. Until then Calvin
+   sends it by hand, and the success screen's "on its way" depends on him.
 5. Taxes still "On request". Full-resolution twilight photo still wanted.
 
 ## What's on the page
