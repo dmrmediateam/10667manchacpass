@@ -71,7 +71,7 @@ export default function Hero() {
     { value: "5", label: "Acres" },
     { value: String(property.beds), label: "Bedrooms" },
     { value: bathsLabel(property), label: "Baths" },
-    { value: property.sqft.toLocaleString("en-US"), label: "Living sq ft" },
+    { value: property.sqftDisplay ?? property.sqft.toLocaleString("en-US"), label: "Living sq ft" },
     { value: String(property.yearBuilt), label: "Built, one owner" },
   ];
 

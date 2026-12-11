@@ -159,6 +159,8 @@ export type SiteConfig = {
     baths: number;
     halfBaths?: number;
     sqft: number;
+    /** Rounded figure for marketing ("~5,000"); the Details table keeps sqft. */
+    sqftDisplay?: string;
     lotSize?: string;
     yearBuilt: number;
     type: string;

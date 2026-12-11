@@ -16,7 +16,7 @@ const a = (file: string) => `/images/aerial/${file}.jpg`;
 // then the air and the community.
 const images: GalleryImage[] = [
   { src: p("front-elevation-dusk"), label: "Front Elevation At Dusk", category: "Exterior" },
-  { src: p("pool-courtyard"), label: "Pool Courtyard", category: "Exterior" },
+  { src: p("pool-courtyard"), label: "Resort-Style Pool Courtyard", category: "Exterior" },
   { src: p("great-room"), label: "Great Room Under Antique Beams", category: "Interior" },
   { src: p("chefs-kitchen"), label: "Chef's Kitchen", category: "Interior" },
   { src: p("primary-suite"), label: "Primary Suite", category: "Interior" },
@@ -99,9 +99,9 @@ export const site: SiteConfig = {
     creamAlt: "#e8e0cf",
   },
   seo: {
-    title: "10667 Manchac Pass Ave · 5-Acre Waterfront Estate · Baton Rouge, LA",
+    title: "10667 Manchac Pass Ave · Gated 5-Acre Waterfront Estate · Baton Rouge, LA",
     description:
-      "The Original Modern Farmhouse: 5 beds, 5.5 baths and 4,848 sq ft on five private waterfront acres in the gated Landing at Mallard Lakes. Offered at $2,495,000.",
+      "The Original Modern Farmhouse: 5 beds, 5.5 baths and nearly 5,000 sq ft on five private waterfront acres in The Landing at Mallard Lakes, a private gated community in Baton Rouge. Offered at $2,495,000.",
     ogImage: "/images/og.jpg",
     index: true,
   },
@@ -120,12 +120,12 @@ export const site: SiteConfig = {
     postalCode: "70817",
     neighborhood: "The Landing at Mallard Lakes",
     price: "$2,495,000",
-    previousPrice: "$2,695,000",
     beds: 5,
     baths: 5,
     halfBaths: 1,
     sqft: 4848,
-    lotSize: "5 acres, including a separate 0.51-acre lot",
+    lotSize: "5 acres (adjoining 0.51-acre lot available by negotiation)",
+    sqftDisplay: "~5,000",
     yearBuilt: 2013,
     type: "Single-Family Residence",
     mlsNumber: "2026014227",
@@ -155,11 +155,11 @@ export const site: SiteConfig = {
   ],
   navCta: { label: "Book a Tour", form: "showing", location: "navbar" },
   hero: {
-    eyebrow: "The Landing at Mallard Lakes · Baton Rouge",
+    eyebrow: "A Private Gated Community · Baton Rouge, LA",
     titleLines: [{ text: "The Original" }, { text: "Modern Farmhouse", italic: true }],
-    subline: "Five private acres · Gated cul-de-sac · The builder's own home since 2013",
+    subline: "Five private acres · Gated community · The builder's own home since 2013",
     lead:
-      "A five-acre waterfront estate in the City of St. George, with twenty acres of community woods past the back line and a private launch onto Bayou Manchac.",
+      "A five-acre waterfront estate in a private gated community in Baton Rouge's City of St. George, with more than twenty acres of community woods out back and a private launch onto Bayou Manchac.",
     imageSrc: p("front-elevation-dusk"),
     // 12 s loop cut from the film. It opens and closes on the twilight photo
     // above, so the fade from photo to video and the loop point are seamless.
@@ -180,6 +180,7 @@ export const site: SiteConfig = {
     question: "timeline",
   },
   ticker: [
+    "Private gated community",
     "Largest lot in The Landing",
     "24 homesites on one gated street",
     "The builder's own residence since 2013",
@@ -193,21 +194,21 @@ export const site: SiteConfig = {
     eyebrow: "The Estate",
     titleLines: [{ text: "A private five\u2011acre estate," }, { text: "hidden in Baton Rouge", italic: true }],
     lede:
-      "The quiet of a country retreat without leaving Baton Rouge. Five waterfront acres at the end of a gated cul-de-sac, where deer and wild turkey cross the grounds and the city is minutes away.",
+      "The quiet of a country retreat without leaving Baton Rouge. Five waterfront acres inside a private gated community, at the end of the cul-de-sac, where deer and wild turkey cross the grounds and the city is minutes away.",
     body:
-      "Designed, built and refined over thirteen years by a third-generation master craftsman as his own home. Inside: 4,848 square feet of living space and roughly 7,600 under roof, reclaimed antique pine timbers, more than 4,000 square feet of antique pine floors, natural stone counters, and an upstairs entertainment wing over the pool. Outside: a pool and infinity-edge spa, an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
+      "Designed, built and refined over thirteen years by a third-generation master craftsman as his own home. Inside: nearly 5,000 square feet of living space and roughly 7,600 under roof, reclaimed antique pine timbers, more than 4,000 square feet of antique pine floors, natural stone counters, and an upstairs entertainment wing over the pool. Outside: a resort-style pool and infinity-edge spa, an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
     imageSrc: p("great-room"),
     imageAlt: "Great room under reclaimed antique pine beams",
     stats: [
       { value: "5", label: "Private acres" },
-      { value: "4,848", label: "Living sq ft" },
+      { value: "~5,000", label: "Living sq ft" },
       { value: "5", label: "Bedrooms" },
       { value: "5.5", label: "Baths" },
     ],
     highlights: [
       {
-        title: "The largest lot in The Landing",
-        body: "One gated street of 24 homesites. This is the biggest, at the quiet end of the cul-de-sac.",
+        title: "The largest lot in a private gated community",
+        body: "The Landing is one gated street of 24 homesites. This is the biggest, at the quiet end of the cul-de-sac.",
       },
       {
         title: "The builder's own home",
@@ -238,10 +239,10 @@ export const site: SiteConfig = {
     videoSrcMobile: "/videos/estate-loop-mobile.mp4",
     poster: "/videos/estate-loop-poster.jpg",
     facts: [
-      { value: "5", label: "Private acres, including a separate 0.51-acre lot" },
+      { value: "5", label: "Private acres, plus an adjoining 0.51-acre lot by negotiation" },
       { value: "20+", label: "Acres of community woods and trails" },
       { value: "4", label: "Acres of underground dog fencing" },
-      { value: "24", label: "Homesites on one gated street" },
+      { value: "24", label: "Homesites behind one private gate" },
     ],
     plan: {
       front: "Cul-de-sac",
@@ -252,14 +253,14 @@ export const site: SiteConfig = {
       // Shown when a numbered area of the plan is hovered or tapped (same order as above).
       details: [
         {
-          title: "The end of a gated street",
+          title: "Behind a private gate",
           body: "One gated street of 24 homesites, and this lot sits at the quiet, closed end of the cul-de-sac. The only traffic past the drive is your own.",
           src: p("gated-entrance"),
           cta: { label: "Book a private tour", form: "showing", location: "siteplan-front" },
         },
         {
           title: "House, pool courtyard and workshop",
-          body: "4,848 sq ft of living space wrapped around a pool and infinity-edge spa, with an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
+          body: "Nearly 5,000 sq ft of living space wrapped around a resort-style pool and infinity-edge spa, with an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
           src: p("pool-courtyard"),
           cta: { label: "Get the floor plan details", form: "request", location: "siteplan-house" },
         },
@@ -340,9 +341,9 @@ export const site: SiteConfig = {
     },
     {
       eyebrow: "Outdoor Living",
-      titleLines: [{ text: "Pool, spa" }, { text: "and an outdoor kitchen", italic: true }],
+      titleLines: [{ text: "A resort-style pool" }, { text: "and an outdoor kitchen", italic: true }],
       body:
-        "An 850-square-foot pool and an infinity-edge spa set in about 2,800 square feet of decking, an outdoor kitchen under a timber-framed courtyard, fire pit areas and a raised vegetable garden. Pool and spa run from your phone.",
+        "An 850-square-foot resort-style pool and an infinity-edge spa set in about 2,800 square feet of decking, an outdoor kitchen under a timber-framed courtyard, fire pit areas and a raised vegetable garden. Pool and spa run from your phone.",
       imageSrc: p("pool-courtyard"),
       imageAlt: "Pool courtyard with infinity-edge spa and covered patio",
       cta: { label: "Book a private tour", form: "showing", location: "outdoor" },
@@ -416,10 +417,10 @@ export const site: SiteConfig = {
       {
         title: "Grounds & Systems",
         rows: [
-          ["Land", "5 acres, incl. a separate 0.51-acre lot"],
+          ["Land", "5 acres; adjoining 0.51-acre lot negotiable"],
           ["Year built", "2013, one owner"],
           ["Garage", "Four bays, workshop, 400-amp service"],
-          ["Pool", "850 sq ft pool, 110 sq ft infinity-edge spa"],
+          ["Pool", "850 sq ft resort-style pool, 110 sq ft infinity-edge spa"],
           ["Roofs", "Architectural 2021, standing seam 2023"],
           ["HVAC", "Rheem two-stage, 2021"],
           ["Generator", "50 kW Cummins, 2026"],
@@ -443,9 +444,9 @@ export const site: SiteConfig = {
   },
   location: {
     eyebrow: "Location",
-    titleLines: [{ text: "In the City" }, { text: "of St. George", italic: true }],
+    titleLines: [{ text: "Baton Rouge," }, { text: "behind a private gate", italic: true }],
     body:
-      "In the City of St. George, minutes from Woman's Hospital, with easy access to Baton Rouge's private schools and the amenities of Ascension Parish. Gated, at the end of a one-street neighborhood, with the bayou at its back.",
+      "A Baton Rouge address (70817), in southeast Baton Rouge's new City of St. George. Minutes from Woman's Hospital, with easy access to Baton Rouge's private schools and the amenities of Ascension Parish. A private gated community of one street, with the bayou at its back.",
     mapQuery: "10667 Manchac Pass Ave, Baton Rouge, LA 70817",
     distances: [],
     nearby: [

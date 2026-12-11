@@ -55,26 +55,24 @@ Namecheap (registrar-servers.com); mail is Google Workspace.
 DNS can take up to an hour. Then send another test (local, team-only) and check the headers
 show `spf=pass`, `dkim=pass` and `dmarc=pass`.
 
-## Confirm with Calvin
+## Confirmed with Calvin (Dec 11)
 
-Rule (same as 389 Reservoir): where sources disagree, the page follows Calvin's Typeform (Dec 7 2026).
-The brochure ("10667 Manchac Pass Amenities.pdf") fills everything else.
+- **Price $2,495,000**, no strikethrough. The $2,695,000 brochure price included the extra lot and
+  was never on MLS. Calvin has an updated brochure (not in `_intake` yet).
+- **Land:** 5 acres. The adjoining 0.51-acre lot is a separate parcel, negotiable with the sale.
+- **Baths 5.5. MLS# 2026014227** confirmed.
+- **Square footage:** "nearly 5,000" / "~5,000" in marketing copy (`sqftDisplay`); the Details
+  table keeps the documented 4,848.
+- **Location:** say Baton Rouge first (out-of-town buyers search by city), St. George second.
+- **Gated community** is pushed harder: hero eyebrow, ticker, overview, site plan, SEO title.
+- **Pool** reads "resort-style".
 
-1. **Price: $2,495,000** (Typeform). The brochure says $2,695,000, so the Details section shows
-   $2,695,000 struck through, once. Confirm the reduction is official and that he's happy to
-   advertise it. If not, remove `previousPrice`.
-2. **Baths: 5.5** (brochure). The Typeform says 5, probably because the field took whole numbers
-   only, and the eXp Realty syndication says 6. Confirm.
-3. **Living area: 4,848 sq ft** (Typeform; it also appears in his film). The brochure says ~5,000,
-   with ~7,600 under roof.
-4. **Land:** "5 acres, including a separate 0.51-acre lot", from the brochure body copy. The
-   brochure's opening line reads as if the 0.51 acre might be extra. Confirm which.
-5. **Generator "installed in 2026"** and the 2024 closet are taken as written.
-6. **"Fewer than 1% of buildings"** is attributed to the builder on the page, not stated as fact.
-7. **MLS# 2026014227** comes from the public listings (The Advocate, eXp Realty), not from Calvin.
-   Confirm it. Taxes still show "On request".
-8. **Full-resolution twilight shot.** The hero (`front-elevation-dusk`) came in at 1448×1086.
-   The photographer's full-size export will look sharper on large screens.
+Still open:
+1. Rick: "20+" vs "more than 20 acres" of HOA land (page currently says 20+ / more than twenty).
+2. Rick's builder logo, for a "Built by" credit.
+3. A clean, readable version of the builder plan (`Exec PDD (version 1).pdf`).
+4. Owner's File delivery: download link vs. Calvin emailing it (see DMR's recommendation).
+5. Taxes still "On request". Full-resolution twilight photo still wanted.
 
 ## What's on the page
 
