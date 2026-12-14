@@ -99,6 +99,8 @@ export type LeadFormConfig = {
   submitLabel: string;
   successTitle: string;
   successBody: string;
+  /** Files offered on the success screen (the Owner's File). */
+  downloads?: { label: string; href: string }[];
   /** Relative weight sent to ad platforms so bidding favours the better form. */
   conversionValue: number;
 };
@@ -328,6 +330,10 @@ export type SiteConfig = {
     pillars: { title: string; body: string }[];
     ledgerTitle: string;
     ledger: { year: string; items: string[] }[];
+    /** "Built by" credit under the ledger. */
+    builder?: { name: string; logoSrc: string; href?: string };
+    /** Trades and suppliers credited with a link. */
+    partners?: { name: string; role: string; href: string }[];
     imageSrc: string;
     imageAlt: string;
   };

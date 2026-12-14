@@ -74,15 +74,29 @@ Rick's replies (Dec 11):
 - Owner's File: Calvin prefers gated, defers to us. Form is now one tap (timeline) + name and
   email, phone optional. Utility history will be a 6-month average from Rick.
 
+Dec 14 (Calvin, Rick, Ashlee):
+- Greenspace now "nearly 20 acres of shared wooded greenspace", matching the revised video wording.
+  Rick: ~18 or ~20 are both fine; avoid calling it HOA property.
+- MLS sq ft: living 4,848, non-living 2,895, total 7,743.
+- Owner's File: email + phone required, then an instant download on the success screen
+  (`forms.request.downloads`). Currently the amenities sheet (`public/files/`); add the floor plan
+  when it's built. No email autoresponder yet.
+- Credits under the ledger: The Precision Construction Group logo (pcgbr.com), Ourso Designs,
+  Inspired Closets Baton Rouge, Andersen Windows.
+- Client files saved in `_intake/From PCG Dec 11/` (logo, A100 floor plans, amenity list .docx,
+  Lot 12 map). Dropbox brochure (Dec 13) is now `_intake/10667 Manchac Pass Amenities.pdf`.
+
 Still open:
-1. Rick's logo (Ashlee is sending) for a "Built by" credit.
-2. Credit links: Ourso Designs (millwork/cabinetry), Inspired Closets, Andersen Windows. Need URLs.
-3. Floor plan: Rick wants a minimal plan showing the wings. Needs his floor plan file.
-   (`Exec PDD` is the Property Disclosure Document, not a plan; `room sizes.pdf` is partial.)
-4. Owner's File auto-delivery: build one PDF (plat, room sizes, restrictions x3, HOA, 6-month
-   utility average, upgrade record), then show/send the link on submit. Until then Calvin
-   sends it by hand, and the success screen's "on its way" depends on him.
-5. Taxes still "On request". Full-resolution twilight photo still wanted.
+1. Floor plan: interactive, colour-coded by wing, room names and dimensions only; include the
+   primary closet addition (not in the drawings). Source: `02-A100-FLOOR PLANS-REVISED-10-13.pdf`.
+2. Hero intro: zoom from a satellite view of the U.S. down to the house (Rick asked).
+3. Revised film with the new greenspace wording: Calvin will put it in the Dropbox.
+4. 0.51-acre lot: Rick says "five acres including a separate 0.51-acre lot" is accurate; Calvin
+   said it's legally not part of the 5-acre parcel. Page says "adjoining, negotiable". Confirm.
+5. Amenity list (.docx) vs brochure disagree on: garage (3-car vs four-bay), Inspired Closets
+   (2023 vs 2024), pool equipment (2023 vs 2024), ice machine (200 lb 2022 vs 227 lb new). Page
+   follows the brochure.
+6. Taxes still "On request". Full-resolution twilight photo still wanted.
 
 ## What's on the page
 

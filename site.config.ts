@@ -159,7 +159,7 @@ export const site: SiteConfig = {
     titleLines: [{ text: "The Original" }, { text: "Modern Farmhouse", italic: true }],
     subline: "Five private acres · Gated community · The builder's own home since 2013",
     lead:
-      "A five-acre waterfront estate in a private gated community in Baton Rouge's City of St. George, with about eighteen acres of community woods out back and a private launch onto Bayou Manchac.",
+      "A five-acre waterfront estate in a private gated community in Baton Rouge's City of St. George, with nearly 20 acres of shared wooded greenspace out back and a private launch onto Bayou Manchac.",
     imageSrc: p("front-elevation-dusk"),
     // 12 s loop cut from the film. It opens and closes on the twilight photo
     // above, so the fade from photo to video and the loop point are seamless.
@@ -175,8 +175,8 @@ export const site: SiteConfig = {
   },
   heroCard: {
     eyebrow: "The Owner's File",
-    title: "Get the site plan, room dimensions and utility history",
-    body: "Two taps and we send it. No obligation.",
+    title: "Get the full amenities sheet and upgrade record",
+    body: "A few taps and it downloads instantly. No obligation.",
     question: "timeline",
   },
   ticker: [
@@ -185,9 +185,9 @@ export const site: SiteConfig = {
     "24 homesites on one gated street",
     "The builder's own residence since 2013",
     "Private boat launch on Bayou Manchac",
-    "18 acres of community woods out back",
+    "Nearly 20 acres of shared greenspace out back",
     "50 kW whole-house generator",
-    "Roofs replaced 2021 and 2023",
+    "Roofs replaced in 2023",
   ],
   marquee: [],
   overview: {
@@ -196,7 +196,7 @@ export const site: SiteConfig = {
     lede:
       "The quiet of a country retreat without leaving Baton Rouge. Five waterfront acres inside a private gated community, at the end of the cul-de-sac, where deer and wild turkey cross the grounds and the city is minutes away.",
     body:
-      "Designed, built and refined over thirteen years by a third-generation master craftsman as his own home. Inside: nearly 5,000 square feet of living space and roughly 7,600 under roof, reclaimed antique pine timbers, more than 4,000 square feet of antique pine floors, natural stone counters, and an upstairs entertainment wing over the pool. Outside: a resort-style pool and infinity-edge spa, an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
+      "Designed, built and refined over thirteen years by a third-generation master craftsman as his own home. Inside: nearly 5,000 square feet of living space and 7,743 square feet in total, reclaimed antique pine timbers, more than 4,000 square feet of antique pine floors, natural stone counters, and an upstairs entertainment wing over the pool. Outside: a resort-style pool and infinity-edge spa, an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
     imageSrc: p("great-room"),
     imageAlt: "Great room under reclaimed antique pine beams",
     stats: [
@@ -216,7 +216,7 @@ export const site: SiteConfig = {
       },
       {
         title: "The woods start at the back line",
-        body: "About 18 acres of community land with trails, a stocked pond and a launch on Bayou Manchac.",
+        body: "Nearly 20 acres of shared wooded greenspace with trails, a stocked pond and a launch on Bayou Manchac.",
       },
     ],
     cta: { label: "Request the Owner's File", form: "request", location: "overview" },
@@ -232,15 +232,15 @@ export const site: SiteConfig = {
   },
   land: {
     eyebrow: "The Land",
-    titleLines: [{ text: "Five acres at the front." }, { text: "Eighteen more behind.", italic: true }],
+    titleLines: [{ text: "Five acres at the front." }, { text: "Nearly twenty more behind.", italic: true }],
     body:
-      "The house sits at the cul-de-sac end of the largest lot in the neighborhood, and the land runs deep behind it. Past the rear line, about eighteen acres of wooded community land carry walking trails toward Bayou Manchac, where the neighborhood keeps a private boat launch and pier.",
+      "The house sits at the cul-de-sac end of the largest lot in the neighborhood, and the land runs deep behind it. Past the rear line, nearly 20 acres of shared wooded greenspace, for residents to explore and enjoy, carry walking trails toward Bayou Manchac, where the neighborhood keeps a private boat launch and pier.",
     videoSrc: "/videos/estate-loop.mp4",
     videoSrcMobile: "/videos/estate-loop-mobile.mp4",
     poster: "/videos/estate-loop-poster.jpg",
     facts: [
       { value: "5", label: "Private acres, plus an adjoining 0.51-acre lot by negotiation" },
-      { value: "~18", label: "Acres of community woods and trails" },
+      { value: "~20", label: "Acres of shared wooded greenspace" },
       { value: "4", label: "Acres of underground dog fencing" },
       { value: "24", label: "Homesites behind one private gate" },
     ],
@@ -248,7 +248,7 @@ export const site: SiteConfig = {
       front: "Cul-de-sac",
       house: "Residence, pool courtyard & workshop",
       rear: "Open lawn & back acreage",
-      beyond: "Trail access to ~18 acres of community woods, the pond & Bayou Manchac",
+      beyond: "Trail access to nearly 20 acres of shared greenspace, the pond & Bayou Manchac",
       note: "Drawn from the builder's site plan. Not a survey; ask for the recorded plat.",
       // Shown when a numbered area of the plan is hovered or tapped (same order as above).
       details: [
@@ -272,7 +272,7 @@ export const site: SiteConfig = {
         },
         {
           title: "Woods, pond and the bayou",
-          body: "Past the rear line, about 18 acres of community woods carry walking trails to a stocked pond and the neighborhood's private launch on Bayou Manchac.",
+          body: "Past the rear line, nearly 20 acres of shared wooded greenspace carry walking trails to a stocked pond and the neighborhood's private launch on Bayou Manchac.",
           src: a("nature-trail"),
           cta: { label: "Walk the grounds in person", form: "showing", location: "siteplan-woods" },
         },
@@ -353,16 +353,15 @@ export const site: SiteConfig = {
   ],
   ownersFile: {
     eyebrow: "The Owner's File",
-    titleLines: [{ text: "The paperwork," }, { text: "before the second visit", italic: true }],
-    body: "We send the documents buyers usually request before a second visit, so you can weigh the estate properly from wherever you are.",
+    titleLines: [{ text: "Every detail," }, { text: "before the first visit", italic: true }],
+    body: "Download the full amenities sheet the moment you ask for it, so you can weigh the estate properly from wherever you are. Calvin follows up with anything else you need.",
     items: [
-      { title: "Site plan and recorded plat", body: "Lot lines, setbacks and drainage servitudes for all five acres." },
-      { title: "Room-by-room dimensions", body: "Measured sizes for the primary suite and every bedroom." },
-      { title: "Restrictions and HOA", body: "The Landing's acts of restriction, both amendments, and dues of $855 billed twice a year." },
-      { title: "Utility history", body: "Average electric of about $575 a month; the May 2026 bill was $476.97." },
+      { title: "The full amenities sheet", body: "Every feature of the house, grounds, pool, workshop and systems, on one document." },
       { title: "Upgrade record", body: "Roofs, HVAC, pool equipment, generator and AV, with the year of each." },
+      { title: "Running costs", body: "A 6-month average electric bill of about $575 a month, and dues of $855 semiannually." },
+      { title: "On request from Calvin", body: "The recorded plat, room dimensions and The Landing's restrictions." },
     ],
-    cta: { label: "Send Me the Owner's File", form: "request", location: "owners-file" },
+    cta: { label: "Get the Owner's File", form: "request", location: "owners-file" },
   },
   craft: {
     eyebrow: "Built Differently",
@@ -372,7 +371,7 @@ export const site: SiteConfig = {
     pillars: [
       {
         title: "Sealed envelope",
-        body: "Fully encapsulated EnergyWise construction, Andersen 400 Series Low-E windows, all rigid ductwork and a 1″ stucco system with Sto-Lotusan finish.",
+        body: "Fully encapsulated EnergyWise construction: full-fill open-cell foam, caulked framing and 6+ inches of foam under the roof deck. Andersen 400 Series Low-E windows, all rigid ductwork and a 1″ stucco system with Sto-Lotusan finish.",
       },
       {
         title: "Five-stage air",
@@ -385,13 +384,23 @@ export const site: SiteConfig = {
     ],
     ledgerTitle: "Recent upgrades",
     ledger: [
-      { year: "2021", items: ["Rheem two-stage HVAC systems", "Atlas Pinnacle architectural roof"] },
-      { year: "2023", items: ["Standing seam metal roofing", "Whole-home audio, video and network", "Pentair pool and spa heater"] },
+      { year: "2021", items: ["Rheem two-stage HVAC systems"] },
+      { year: "2023", items: ["Atlas Pinnacle architectural roof", "Standing seam metal roofing", "Whole-home audio, video and network", "Pentair pool and spa heater"] },
       { year: "2024", items: ["Pentair automated pool equipment", "Inspired Closets primary closet"] },
       { year: "2026", items: ["50 kW Cummins whole-house generator"] },
     ],
     imageSrc: p("timber-stair"),
     imageAlt: "Timber tread stair with stainless cable railing",
+    builder: {
+      name: "The Precision Construction Group",
+      logoSrc: "/images/brand/precision-construction-group.png",
+      href: "https://www.pcgbr.com",
+    },
+    partners: [
+      { name: "Ourso Designs", role: "Millwork and cabinetry", href: "https://oursodesigns.com/" },
+      { name: "Inspired Closets", role: "Primary closet", href: "https://www.inspiredclosets.com/locations/baton-rouge/" },
+      { name: "Andersen Windows", role: "400 Series windows", href: "https://www.andersenwindows.com/" },
+    ],
   },
   quote: {
     text: "This is not a cookie-cutter luxury home. It was built with purpose, character and craftsmanship, for generations to gather.",
@@ -408,7 +417,7 @@ export const site: SiteConfig = {
           ["Bedrooms", "5"],
           ["Bathrooms", "5.5"],
           ["Living area", "4,848 sq ft"],
-          ["Under roof", "About 7,600 sq ft"],
+          ["Total", "7,743 sq ft (2,895 non-living)"],
           ["Floors", "Antique pine “Dirty Top”, 4,000+ sq ft"],
           ["Ceilings", "Vaulted, cathedral, antique pine beams"],
           ["Counters", "Marble, limestone and granite"],
@@ -421,7 +430,7 @@ export const site: SiteConfig = {
           ["Year built", "2013, one owner"],
           ["Garage", "Four bays, workshop, 400-amp service"],
           ["Pool", "850 sq ft resort-style pool, 110 sq ft infinity-edge spa"],
-          ["Roofs", "Architectural 2021, standing seam 2023"],
+          ["Roofs", "Architectural and standing seam, 2023"],
           ["HVAC", "Rheem two-stage, 2021"],
           ["Generator", "50 kW Cummins, 2026"],
         ],
@@ -430,8 +439,8 @@ export const site: SiteConfig = {
         title: "Financials",
         rows: [
           ["List price", "$2,495,000"],
-          ["HOA", "$855, billed twice a year"],
-          ["Electric", "About $575 a month on average"],
+          ["HOA dues", "$855, semiannually"],
+          ["Electric", "About $575 a month (6-month average)"],
           ["Taxes", "On request"],
           ["Status", "Active"],
           ["MLS#", "2026014227"],
@@ -471,7 +480,7 @@ export const site: SiteConfig = {
       label: "Owner's File request",
       eyebrow: "The Owner's File",
       title: "Get the Owner's File",
-      body: "Site plan and plat, room dimensions, restrictions, utility history and the upgrade record, sent straight to you.",
+      body: "The full amenities sheet and upgrade record, to download the moment you submit.",
       questions: [
         {
           kind: "choice",
@@ -486,13 +495,14 @@ export const site: SiteConfig = {
           ],
         },
       ],
-      contactQuestion: "Where should we send it?",
-      requirePhone: false,
+      contactQuestion: "Where can Calvin reach you?",
+      requirePhone: true,
       messagePlaceholder: "Anything you'd like to know first? (optional)",
-      submitLabel: "Send Me the Owner's File",
-      successTitle: "It's on its way",
+      submitLabel: "Get the Owner's File",
+      successTitle: "It's ready",
       successBody:
-        "Thank you. The Owner's File is on its way, and we can set up a private tour or a live video walkthrough whenever you're ready.",
+        "Thank you. Download the Owner's File below. Calvin will follow up personally, and can set up a private tour or a live video walkthrough whenever you're ready.",
+      downloads: [{ label: "Amenities sheet (PDF)", href: "/files/10667-manchac-pass-amenities.pdf" }],
       conversionValue: 60,
     },
     showing: {

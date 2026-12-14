@@ -307,6 +307,38 @@ export function Craft() {
             ))}
           </ol>
         </div>
+
+        {craft.builder || craft.partners?.length ? (
+          <div className="credits" data-reveal="up">
+            {craft.builder ? (
+              <div className="credits__builder">
+                <p className="credits__label">Built by</p>
+                {craft.builder.href ? (
+                  <a href={craft.builder.href} target="_blank" rel="noopener" aria-label={craft.builder.name}>
+                    <Image src={craft.builder.logoSrc} alt={craft.builder.name} width={720} height={443} className="credits__logo" />
+                  </a>
+                ) : (
+                  <Image src={craft.builder.logoSrc} alt={craft.builder.name} width={720} height={443} className="credits__logo" />
+                )}
+              </div>
+            ) : null}
+            {craft.partners?.length ? (
+              <div className="credits__partners">
+                <p className="credits__label">With</p>
+                <ul>
+                  {craft.partners.map((partner) => (
+                    <li key={partner.name}>
+                      <a href={partner.href} target="_blank" rel="noopener">
+                        {partner.name}
+                      </a>
+                      <span>{partner.role}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </section>
   );

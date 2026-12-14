@@ -241,8 +241,29 @@ export default function LeadForm({
         <p className="eyebrow">{config.eyebrow}</p>
         <h3 className="lead-form__title">{config.successTitle}</h3>
         <p className="lead-form__body">{config.successBody}</p>
+        {config.downloads?.length ? (
+          <div className="lead-form__downloads">
+            {config.downloads.map((file) => (
+              <a
+                key={file.href}
+                className="btn btn--accent"
+                href={file.href}
+                target="_blank"
+                rel="noopener"
+                download
+                data-location="lead-download"
+              >
+                {file.label}
+              </a>
+            ))}
+          </div>
+        ) : null}
         <div className="lead-form__success-actions">
-          <a className="btn btn--accent" href={telHref(site.agent.phone)} data-location="lead-success">
+          <a
+            className={`btn ${config.downloads?.length ? "btn--ghost" : "btn--accent"}`}
+            href={telHref(site.agent.phone)}
+            data-location="lead-success"
+          >
             Call {site.agent.phoneDisplay}
           </a>
           {onClose ? (
