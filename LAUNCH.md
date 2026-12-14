@@ -91,7 +91,11 @@ Still open:
    `02-A100-FLOOR PLANS-REVISED-10-13.pdf`; sizes approximate. Confirm with Rick where the primary
    closet addition sits (drawn in the master court behind the primary bath, dashed). Rebuild the PDF
    with `scripts/build-floor-plan-pdf.sh` after editing `floorPlan` in site.config.ts.
-2. Hero intro: zoom from a satellite view of the U.S. down to the house (Rick asked).
+2. Hero intro (Rick asked): DONE Dec 14. Plays once per visit before the loop: the lower 48 down
+   to the house, turning to match the drone's heading, then dissolving into our drone top-down and
+   into the loop's first frame. Imagery: USGS The National Map (public domain: NASA Blue Marble,
+   USDA NAIP). Rebuild with `scripts/build-zoom-intro.sh` (also after any hero-loop rebuild).
+   Skipped for reduced-motion and data-saver visitors, like the loop.
 3. Revised film with the new greenspace wording: Calvin will put it in the Dropbox.
 4. 0.51-acre lot: Rick says "five acres including a separate 0.51-acre lot" is accurate; Calvin
    said it's legally not part of the 5-acre parcel. Page says "adjoining, negotiable". Confirm.

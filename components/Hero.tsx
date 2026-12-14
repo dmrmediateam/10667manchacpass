@@ -86,6 +86,7 @@ export default function Hero() {
               srcMobile={hero.videoSrcMobile}
               srcAv1={hero.videoSrcAv1}
               srcMobileAv1={hero.videoSrcMobileAv1}
+              intro={hero.intro}
             />
           ) : null}
         </div>

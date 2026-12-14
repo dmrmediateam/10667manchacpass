@@ -224,6 +224,8 @@ export type SiteConfig = {
     /** AV1 encodes of the same loops, used when the browser can decode AV1. */
     videoSrcAv1?: string;
     videoSrcMobileAv1?: string;
+    /** Plays once per visit before the loop: the zoom from the whole U.S. down to the house. */
+    intro?: { src: string; srcMobile?: string; srcAv1?: string; srcMobileAv1?: string };
     ctas: [Cta, Cta?];
   };
   /** Gallery indexes shown in the auto-scrolling strip under the hero. */

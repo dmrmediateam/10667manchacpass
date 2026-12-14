@@ -748,6 +748,11 @@ button {
   opacity: 1;
 }
 
+.hero__video--intro {
+  z-index: 1;
+  transition-duration: 0.8s;
+}
+
 @keyframes settle {
   from {
     transform: scale(1.09);
