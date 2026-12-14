@@ -29,7 +29,8 @@ export type ConversionEvent =
   | "video_play" // the property film started
   | "video_complete"
   | "exit_intent"
-  | "siteplan_select"; // an area of the site plan was tapped
+  | "siteplan_select" // an area of the site plan was tapped
+  | "floorplan_select"; // a room, wing or floor of the floor plan was picked
 
 export function trackEvent(event: ConversionEvent, params: Record<string, unknown> = {}): void {
   if (typeof window === "undefined") return;

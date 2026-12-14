@@ -2220,6 +2220,233 @@ button {
    The Owner's File (lead magnet)
    -------------------------------------------------------------------------- */
 
+/* --------------------------------------------------------------------------
+   Floor plan
+   -------------------------------------------------------------------------- */
+.floorplan {
+  padding: var(--section) 0;
+}
+
+.floorplan__head {
+  max-width: 720px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.fp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  margin: 0;
+}
+
+.fp__stage {
+  padding: clamp(16px, 2.5vw, 32px);
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.fp__tabs {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 18px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.fp__tabs button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.fp__tabs button.is-active {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.fp__canvas {
+  display: flex;
+  justify-content: center;
+}
+
+.fp__canvas--1 .fp__svg {
+  max-width: 360px;
+}
+
+.fp__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fp__room rect {
+  fill: color-mix(in srgb, var(--wing) 42%, #fffdf8);
+  stroke: var(--ink);
+  stroke-width: 2;
+  transition: fill 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+
+.fp__room.is-water rect {
+  fill: color-mix(in srgb, var(--pool) 70%, #fffdf8);
+  stroke-width: 1.2;
+}
+
+.fp__room.is-added rect {
+  stroke-dasharray: 7 5;
+}
+
+.fp__room.is-dim {
+  opacity: 0.32;
+}
+
+.fp__room.is-active rect,
+.fp__room[role="button"]:hover rect,
+.fp__room[role="button"]:focus-visible rect {
+  fill: color-mix(in srgb, var(--wing) 78%, #fffdf8);
+}
+
+.fp__room[role="button"] {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.35s var(--ease);
+}
+
+.fp__label {
+  fill: var(--ink);
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.fp__size {
+  fill: #5d5a50;
+  font-weight: 400;
+}
+
+.fp__mark {
+  fill: #8a857a;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+}
+
+.fp__side {
+  display: grid;
+  gap: 24px;
+  position: sticky;
+  top: 110px;
+}
+
+.fp__legend {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fp__legend button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.3s var(--ease);
+}
+
+.fp__legend button:hover,
+.fp__legend button.is-active {
+  background: color-mix(in srgb, var(--wing) 22%, transparent);
+}
+
+.fp__swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--wing) 60%, #fffdf8);
+}
+
+.fp__panel {
+  min-height: 150px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.fp__kicker {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--wing, var(--eyebrow)) 70%, var(--ink));
+}
+
+.fp__panel h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.fp__panel p:not(.fp__kicker) {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.fp .fig {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .fp {
+    grid-template-columns: 1fr;
+  }
+
+  .fp__side {
+    position: static;
+  }
+
+  .fp__stage {
+    padding: 12px;
+  }
+
+  .fp__legend {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fp__legend button {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .fp__panel {
+    min-height: 0;
+  }
+}
+
 .owners {
   padding: var(--section) 0;
   background:
@@ -4052,4 +4279,93 @@ button {
     flex-wrap: wrap;
     width: auto;
   }
+}
+
+/* Floor plan print page (app/floor-plan/print) */
+@page {
+  size: 11in 8.5in;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fffdf8;
+  }
+}
+
+.fp-print {
+  padding: 0.45in 0.55in;
+  background: #fffdf8;
+  font-size: 12px;
+}
+
+.fp-print__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fp-print__head h1 {
+  margin: 2px 0 4px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.fp-print__head p,
+.fp-print__head .eyebrow {
+  margin: 0;
+}
+
+.fp-print__legend {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fp-print__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fp-print__levels {
+  display: grid;
+  grid-template-columns: 1fr 0.3fr;
+  gap: 28px;
+  align-items: start;
+  padding-top: 14px;
+}
+
+.fp-print__levels h2 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fp-print__main .fp__svg {
+  max-height: 5in;
+}
+
+.fp-print__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.fp-print__foot p {
+  margin: 0;
+  max-width: 60ch;
 }

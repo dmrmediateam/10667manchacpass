@@ -6,6 +6,7 @@ import { CtaLink, MailIcon, PhoneIcon, Title } from "@/components/ui";
 import LeadForm from "@/components/LeadForm";
 import LandVideo from "@/components/LandVideo";
 import SitePlan from "@/components/SitePlan";
+import FloorPlan from "@/components/FloorPlan";
 import { PlayIcon } from "@/components/Hero";
 import type { TitleLine } from "@/lib/types";
 
@@ -232,6 +233,24 @@ export function Rooms() {
           </div>
         </article>
       ))}
+    </section>
+  );
+}
+
+/** The house, redrawn from the builder's plans and colour-coded by wing. */
+export function FloorPlanSection() {
+  const { floorPlan } = site;
+  if (!floorPlan) return null;
+  return (
+    <section className="floorplan light" id="floor-plan">
+      <div className="container">
+        <div className="floorplan__head" data-reveal="up">
+          <p className="eyebrow">{floorPlan.eyebrow}</p>
+          <Heading lines={floorPlan.titleLines} />
+          <p className="body-text">{floorPlan.body}</p>
+        </div>
+        <FloorPlan />
+      </div>
     </section>
   );
 }

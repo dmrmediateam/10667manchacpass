@@ -105,6 +105,34 @@ export type LeadFormConfig = {
   conversionValue: number;
 };
 
+/** One room of the schematic floor plan. x/y/w/h are in feet from the plan's top-left corner. */
+export type FloorPlanRoom = {
+  name: string;
+  wing: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Shown on tap, e.g. "16 × 21 ft". Omit for halls, porches and the like. */
+  size?: string;
+  /** Dashed outline: not in the original drawings (a later addition). */
+  added?: boolean;
+  /** Draw without a label (too small, or decorative like the pool). */
+  quiet?: boolean;
+  /** Pool and spa water. */
+  water?: boolean;
+};
+
+export type FloorPlanLevel = {
+  label: string;
+  /** Plan extent in feet. */
+  width: number;
+  depth: number;
+  rooms: FloorPlanRoom[];
+  /** Small text at the plan's edges, e.g. the street side. */
+  marks?: { text: string; x: number; y: number }[];
+};
+
 export type SiteConfig = {
   /** Production origin, no trailing slash. Used for email links and SEO. */
   siteUrl: string;
@@ -315,6 +343,15 @@ export type SiteConfig = {
     eyebrow: string;
     titleLines: TitleLine[];
     moments: { time: string; title: string; body: string; src: string; alt: string }[];
+  };
+  floorPlan?: {
+    eyebrow: string;
+    titleLines: TitleLine[];
+    body: string;
+    wings: { id: string; name: string; color: string; body: string }[];
+    levels: FloorPlanLevel[];
+    note: string;
+    cta: Cta;
   };
   ownersFile?: {
     eyebrow: string;

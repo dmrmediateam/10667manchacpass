@@ -87,8 +87,10 @@ Dec 14 (Calvin, Rick, Ashlee):
   Lot 12 map). Dropbox brochure (Dec 13) is now `_intake/10667 Manchac Pass Amenities.pdf`.
 
 Still open:
-1. Floor plan: interactive, colour-coded by wing, room names and dimensions only; include the
-   primary closet addition (not in the drawings). Source: `02-A100-FLOOR PLANS-REVISED-10-13.pdf`.
+1. Floor plan: DONE Dec 14 (section `#floor-plan`, PDF in the Owner's File). Schematic from
+   `02-A100-FLOOR PLANS-REVISED-10-13.pdf`; sizes approximate. Confirm with Rick where the primary
+   closet addition sits (drawn in the master court behind the primary bath, dashed). Rebuild the PDF
+   with `scripts/build-floor-plan-pdf.sh` after editing `floorPlan` in site.config.ts.
 2. Hero intro: zoom from a satellite view of the U.S. down to the house (Rick asked).
 3. Revised film with the new greenspace wording: Calvin will put it in the Dropbox.
 4. 0.51-acre lot: Rick says "five acres including a separate 0.51-acre lot" is accurate; Calvin

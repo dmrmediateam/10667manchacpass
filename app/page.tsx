@@ -12,6 +12,7 @@ import {
   Craft,
   Enquire,
   Film,
+  FloorPlanSection,
   Footer,
   Land,
   Location,
@@ -82,6 +83,7 @@ export default function Page() {
         <Land />
         <Gallery />
         <Rooms />
+        <FloorPlanSection />
         <OwnersFile />
         <Craft />
         <Quote />
