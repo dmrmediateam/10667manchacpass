@@ -172,10 +172,10 @@ export const site: SiteConfig = {
     // Once per visit, before the loop: from the whole U.S. down to the house
     // (USGS public-domain imagery, then our drone shot). scripts/build-zoom-intro.sh
     intro: {
-      src: "/videos/hero-intro.mp4",
-      srcMobile: "/videos/hero-intro-mobile.mp4",
-      srcAv1: "/videos/hero-intro.av1.mp4",
-      srcMobileAv1: "/videos/hero-intro-mobile.av1.mp4",
+      src: "/videos/zoom-intro.mp4",
+      srcMobile: "/videos/zoom-intro-mobile.mp4",
+      srcAv1: "/videos/zoom-intro.av1.mp4",
+      srcMobileAv1: "/videos/zoom-intro-mobile.av1.mp4",
     },
     ctas: [
       { label: "Book a Private Tour", form: "showing", location: "hero" },

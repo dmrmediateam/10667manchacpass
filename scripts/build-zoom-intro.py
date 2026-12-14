@@ -3,8 +3,10 @@
 
     python3 -I scripts/build-zoom-intro.py <cache dir>    # then scripts/build-zoom-intro.sh encodes
 
-Imagery is USGS The National Map "USGSImageryOnly" (public domain: NASA Blue
-Marble at continental scale, USDA NAIP aerials up close). The last ~2.5 s
+Imagery is public domain: USGS The National Map "USGSImageryOnly" (NASA Blue
+Marble at continental scale, USDA NAIP aerials up close) and, for the regional
+scales where that mosaic has holes and broken tiles around the lakes, NASA
+GIBS's Landsat WELD true-colour mosaic, blended in and out. The last ~2.5 s
 dissolve into our own drone top-down (aerial-top-down.jpg), then into the
 first frame of the hero loop, so the loop takes over without a seam.
 
@@ -123,9 +125,70 @@ def sat_request(i):
     return path
 
 
+def ramp(v, a, b):
+    """0 at a, 1 at b (either direction), smoothed."""
+    return smooth((v - a) / (b - a))
+
+
+def landsat_weight(i):
+    lw = math.log(camera(i)[0])
+    return min(ramp(lw, math.log(2.3e6), math.log(1.25e6)), ramp(lw, math.log(40e3), math.log(85e3)))
+
+
+def landsat_path(i):
+    key = "_".join(f"{v:.1f}" for v in sat_bbox(i))
+    return f"{CACHE}/sat/landsat_{key}.jpg"
+
+
+def gibs(i, layer, time, path):
+    if not os.path.exists(path):
+        bbox = ",".join(f"{v:.1f}" for v in sat_bbox(i))
+        url = (
+            "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0"
+            f"&LAYERS={layer}&STYLES=&CRS=EPSG:3857"
+            f"&BBOX={bbox}&WIDTH=2240&HEIGHT=2240&FORMAT=image/jpeg" + (f"&TIME={time}" if time else "")
+        )
+        tmp = path + ".part"
+        subprocess.run(
+            ["curl", "-sf", "--retry", "6", "--retry-all-errors", "--retry-delay", "2", "-o", tmp, url], check=True
+        )
+        with open(tmp, "rb") as f:
+            if f.read(2) != b"\xff\xd8":
+                raise RuntimeError(f"GIBS returned an error for frame {i}")
+        os.replace(tmp, path)
+    return path
+
+
+# Landsat has no data over open water; there we show Blue Marble (also NASA, public domain).
+WATER_FILL_ABOVE = 150e3  # frame widths where open water can be in shot
+
+
+def landsat_request(i):
+    gibs(i, "Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual", "2000-12-01", landsat_path(i))
+    if camera(i)[0] > WATER_FILL_ABOVE:
+        gibs(i, "BlueMarble_ShadedRelief_Bathymetry", None, landsat_path(i).replace("landsat_", "marble_"))
+
+
+def landsat_image(i):
+    img = Image.open(landsat_path(i)).convert("RGB")
+    if camera(i)[0] > WATER_FILL_ABOVE:
+        marble = Image.open(landsat_path(i).replace("landsat_", "marble_")).convert("RGB").resize(img.size)
+        # Near-black = no data. Grow the mask a little and feather it so the seam disappears.
+        mask = img.convert("L").point(lambda v: 255 if v < 22 else 0)
+        mask = mask.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(6))
+        img = Image.composite(marble, img, mask)
+    return img
+
+
 def sat_frame(i):
     _, rot, _, _ = camera(i)
-    img = Image.open(sat_path(i)).convert("RGB")
+    lw = landsat_weight(i)
+    if lw >= 1:
+        img = landsat_image(i)
+    else:
+        img = Image.open(sat_path(i)).convert("RGB")
+        if lw > 0:
+            img = Image.blend(img, landsat_image(i), lw)
     img = img.rotate(-rot, resample=Image.Resampling.BICUBIC)  # PIL rotates counter-clockwise
     s = img.size[0]
     return img.crop(((s - OW) // 2, (s - OH) // 2, (s - OW) // 2 + OW, (s - OH) // 2 + OH))
@@ -151,6 +214,25 @@ def drone_frame(i):
     return img, mask
 
 
+def zoom_blur(img, i):
+    """Light motion blur along the zoom, as a camera with a 90-degree shutter would record it.
+    Besides looking right, it strips the fast-moving fine detail that video encoders smear."""
+    r = camera(i - 0.5)[0] / camera(i + 0.5)[0]  # scale change across one frame
+    if r < 1.02:
+        return img
+    _, _, hx, hy = camera(i)
+    cx, cy = OW / 2 + hx, OH / 2 + hy
+    n = min(6, 2 + int((r - 1) * 30))
+    acc = None
+    for j in range(n):
+        s = r ** (j / (n - 1) * 0.25)  # scales across a quarter of the frame interval, inward only (no black edges)
+        w, h = OW / s, OH / s
+        box = (cx - cx / s, cy - cy / s, cx - cx / s + w, cy - cy / s + h)
+        layer = img.transform((OW, OH), Image.Transform.EXTENT, box, Image.Resampling.BILINEAR)
+        acc = layer if acc is None else Image.blend(acc, layer, 1 / (j + 1))
+    return acc
+
+
 def first_frame(video, path):
     subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-y", "-i", video, "-frames:v", "1", "-update", "1", path], check=True
@@ -162,6 +244,7 @@ print("fetching imagery…", flush=True)
 need = list({sat_path(i): i for i in range(N) if i / FPS < 5.4}.values())  # one fetch per distinct view
 with ThreadPoolExecutor(4) as pool:
     list(pool.map(sat_request, need))
+    list(pool.map(landsat_request, [i for i in need if landsat_weight(i) > 0]))
 
 END_D = first_frame(f"{ROOT}/public/videos/hero-loop.mp4", f"{CACHE}/end-desktop.png")
 END_M = first_frame(f"{ROOT}/public/videos/hero-loop-mobile.mp4", f"{CACHE}/end-mobile.png")
@@ -174,7 +257,7 @@ for i in range(N):
     if a_drone > 0:
         drone, mask = drone_frame(i)
     if a_drone < 1 or mask.getextrema()[0] < 255:
-        frame = sat_frame(i)
+        frame = zoom_blur(sat_frame(i), i)
         if a_drone > 0:
             frame = Image.composite(drone, frame, mask.point(lambda v: int(v * a_drone)))
     else:

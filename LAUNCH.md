@@ -93,8 +93,10 @@ Still open:
    with `scripts/build-floor-plan-pdf.sh` after editing `floorPlan` in site.config.ts.
 2. Hero intro (Rick asked): DONE Dec 14. Plays once per visit before the loop: the lower 48 down
    to the house, turning to match the drone's heading, then dissolving into our drone top-down and
-   into the loop's first frame. Imagery: USGS The National Map (public domain: NASA Blue Marble,
-   USDA NAIP). Rebuild with `scripts/build-zoom-intro.sh` (also after any hero-loop rebuild).
+   into the loop's first frame. Imagery, all public domain: USGS The National Map (NASA Blue
+   Marble, USDA NAIP), plus NASA's Landsat mosaic for the regional scales where the USGS mosaic is
+   broken around the lakes. Files are zoom-intro*.mp4 (renamed from hero-intro* to bust caches;
+   rename again if you rebuild after it has gone live, since videos cache for a day). Rebuild with `scripts/build-zoom-intro.sh` (also after any hero-loop rebuild).
    Skipped for reduced-motion and data-saver visitors, like the loop.
 3. Revised film with the new greenspace wording: Calvin will put it in the Dropbox.
 4. 0.51-acre lot: Rick says "five acres including a separate 0.51-acre lot" is accurate; Calvin

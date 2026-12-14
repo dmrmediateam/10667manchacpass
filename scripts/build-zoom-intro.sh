@@ -20,6 +20,6 @@ enc() { # <frames dir> <stem> <h264 rate> <av1 rate>
   ffmpeg -hide_banner -loglevel error -y -framerate 30 -i "$IN" -vf "$vf" -c:v libsvtav1 -preset 4 \
     -b:v "$4" "${tags[@]}" -movflags +faststart -an "$OUT/$STEM.av1.mp4"
 }
-enc desktop hero-intro 2600k 1500k
-enc mobile hero-intro-mobile 1000k 600k
-ls -la "$OUT"/hero-intro*
+enc desktop zoom-intro 3600k 2000k
+enc mobile zoom-intro-mobile 1300k 750k
+ls -la "$OUT"/zoom-intro*
