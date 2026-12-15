@@ -205,7 +205,7 @@ export const site: SiteConfig = {
     lede:
       "The quiet of a country retreat without leaving Baton Rouge. Five waterfront acres inside a private gated community, at the end of the cul-de-sac, where deer and wild turkey cross the grounds and the city is minutes away.",
     body:
-      "Designed, built and refined over thirteen years by a third-generation master craftsman as his own home. Inside: nearly 5,000 square feet of living space and 7,743 square feet in total, reclaimed antique pine timbers, more than 4,000 square feet of antique pine floors, natural stone counters, and an upstairs entertainment wing over the pool. Outside: a resort-style pool and infinity-edge spa, an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
+      "Designed, built and refined over thirteen years by a third-generation master craftsman as his own home. Inside: nearly 5,000 square feet of living space and 7,743 square feet in total, reclaimed antique pine timbers, more than 4,000 square feet of antique pine floors, natural stone counters, and an upstairs entertainment wing over the pool. Outside: a resort-style pool and infinity-edge spa, an outdoor kitchen, a wood-burning fireplace and a three-car garage with an attached workshop.",
     imageSrc: p("great-room"),
     imageAlt: "Great room under reclaimed antique pine beams",
     stats: [
@@ -269,7 +269,7 @@ export const site: SiteConfig = {
         },
         {
           title: "House, pool courtyard and workshop",
-          body: "Nearly 5,000 sq ft of living space wrapped around a resort-style pool and infinity-edge spa, with an outdoor kitchen, a wood-burning fireplace and a four-bay workshop garage.",
+          body: "Nearly 5,000 sq ft of living space wrapped around a resort-style pool and infinity-edge spa, with an outdoor kitchen, a wood-burning fireplace and a three-car garage with an attached workshop.",
           src: p("pool-courtyard"),
           cta: { label: "Get the floor plan details", form: "request", location: "siteplan-house" },
         },
@@ -331,7 +331,7 @@ export const site: SiteConfig = {
       eyebrow: "The Primary Suite",
       titleLines: [{ text: "A suite built" }, { text: "around the bath", italic: true }],
       body:
-        "A primary bath with a custom marble shower, a freestanding Neptune soaking tub, garden doors and his and hers vanities, plus a closet designed and installed by Inspired Closets in 2024.",
+        "A primary bath with a custom marble shower, a freestanding Neptune soaking tub, garden doors and his and hers vanities, plus a closet designed and installed by Inspired Closets in 2023.",
       imageSrc: p("soaking-tub"),
       imageAlt: "Primary bath with freestanding soaking tub and garden doors",
       cta: { label: "Book a private tour", form: "showing", location: "primary-suite" },
@@ -366,10 +366,10 @@ export const site: SiteConfig = {
     body: "Living spaces in the middle, the primary suite at one end and the guest bedrooms at the other, all wrapped around the pool courtyard. The game room sits over the garage. Tap any room for its size.",
     wings: [
       { id: "living", name: "Living & kitchen", color: "#d6a461", body: "Foyer, living room with brick hearth, dining room, kitchen, pantry and powder room, all under 12-foot ceilings." },
-      { id: "primary", name: "Primary suite", color: "#c9705a", body: "Its own end of the house: bedroom with fireplace, his and hers closets, a vaulted bath, a walled court and the added primary closet." },
+      { id: "primary", name: "Primary suite", color: "#c9705a", body: "Its own end of the house: bedroom with fireplace, his and hers closets, a vaulted bath, and a 19 by 14-foot primary closet added behind it." },
       { id: "bedrooms", name: "Guest bedrooms", color: "#93a96b", body: "Bedrooms 2, 3 and 4 on the main floor, well away from the primary suite. The front two double as a study and an office." },
       { id: "outdoor", name: "Outdoor living", color: "#6fb3c0", body: "Front, rear and side porches, the outdoor kitchen, a covered porch off the primary suite and the pool and spa between the wings." },
-      { id: "garage", name: "Garage & workshop", color: "#8f98a4", body: "Three arch-top garage bays, a workshop with benches behind them, storage and the stair up to the game room." },
+      { id: "garage", name: "Garage & workshop", color: "#8f98a4", body: "A three-car garage with arch-top doors, an attached workshop with its own overhead door, storage and the stair up to the game room." },
       { id: "upstairs", name: "Game room", color: "#a487c0", body: "Over the garage: a 24 by 32-foot game room with a bar, a balcony over the pool, and bedroom 5 with its own bath." },
     ],
     levels: [
@@ -390,7 +390,6 @@ export const site: SiteConfig = {
           { name: "Primary porch", wing: "outdoor", x: 68.5, y: 14, w: 10, h: 44.5 },
           { name: "Front porch", wing: "outdoor", x: 31.5, y: 92, w: 47, h: 8, size: "46 × 8 ft" },
           { name: "Side porch", wing: "outdoor", x: 0, y: 60.5, w: 4.5, h: 6, quiet: true },
-          { name: "Walled court", wing: "outdoor", x: 89.5, y: 5, w: 9.5, h: 9, quiet: true },
           { name: "Workshop", wing: "garage", x: 0, y: 0, w: 22, h: 14, size: "20 × 13 ft" },
           { name: "Garage", wing: "garage", x: 0, y: 14, w: 22, h: 43, size: "22 × 42 ft" },
           { name: "Stair & storage", wing: "garage", x: 0, y: 57, w: 22, h: 3.5, quiet: true },
@@ -415,7 +414,7 @@ export const site: SiteConfig = {
           { name: "Primary bedroom", wing: "primary", x: 78.5, y: 41.5, w: 20.5, h: 17, size: "20 × 17 ft" },
           { name: "His & hers closets", wing: "primary", x: 78.5, y: 32.5, w: 20.5, h: 9, size: "Two, each about 9 × 8 ft" },
           { name: "Primary bath", wing: "primary", x: 78.5, y: 14, w: 20.5, h: 18.5, size: "20 × 18 ft, vaulted" },
-          { name: "Primary closet", wing: "primary", x: 78.5, y: 5, w: 11, h: 9, added: true, size: "Added after the original plans" },
+          { name: "Primary closet", wing: "primary", x: 78.5, y: 0, w: 20.5, h: 14, added: true, size: "19 × 14 ft" },
         ],
       },
       {
@@ -434,7 +433,7 @@ export const site: SiteConfig = {
         ],
       },
     ],
-    note: "Schematic, redrawn from the builder's plans. Room sizes are approximate; verify anything that matters. The primary closet was added after the plans were drawn and is shown in its approximate position.",
+    note: "Schematic, redrawn from the builder's plans. Room sizes are approximate; verify anything that matters. The primary closet (dashed) was added after the plans were drawn.",
     cta: { label: "Get the printable floor plan", form: "request", location: "floor-plan" },
   },
   ownersFile: {
@@ -472,8 +471,7 @@ export const site: SiteConfig = {
     ledgerTitle: "Recent upgrades",
     ledger: [
       { year: "2021", items: ["Rheem two-stage HVAC systems"] },
-      { year: "2023", items: ["Atlas Pinnacle architectural roof", "Standing seam metal roofing", "Whole-home audio, video and network", "Pentair pool and spa heater"] },
-      { year: "2024", items: ["Pentair automated pool equipment", "Inspired Closets primary closet"] },
+      { year: "2023", items: ["Atlas Pinnacle architectural roof", "Standing seam metal roofing", "Whole-home audio, video and network", "Pentair automated pool equipment and heater", "Inspired Closets primary closet"] },
       { year: "2026", items: ["50 kW Cummins whole-house generator"] },
     ],
     imageSrc: p("timber-stair"),
@@ -515,7 +513,7 @@ export const site: SiteConfig = {
         rows: [
           ["Land", "5 acres; adjoining 0.51-acre lot negotiable"],
           ["Year built", "2013, one owner"],
-          ["Garage", "Four bays, workshop, 400-amp service"],
+          ["Garage", "Three-car, attached workshop with overhead door, 400-amp service"],
           ["Pool", "850 sq ft resort-style pool, 110 sq ft infinity-edge spa"],
           ["Roofs", "Architectural and standing seam, 2023"],
           ["HVAC", "Rheem two-stage, 2021"],

@@ -88,8 +88,8 @@ Dec 14 (Calvin, Rick, Ashlee):
 
 Still open:
 1. Floor plan: DONE Dec 14 (section `#floor-plan`, PDF in the Owner's File). Schematic from
-   `02-A100-FLOOR PLANS-REVISED-10-13.pdf`; sizes approximate. Confirm with Rick where the primary
-   closet addition sits (drawn in the master court behind the primary bath, dashed). Rebuild the PDF
+   `02-A100-FLOOR PLANS-REVISED-10-13.pdf`; sizes approximate. Primary closet addition: Rick, Dec 15:
+   ~19' x 14', the width of the primary bath, behind it (drawn dashed). Rebuild the PDF
    with `scripts/build-floor-plan-pdf.sh` after editing `floorPlan` in site.config.ts.
 2. Hero intro (Rick asked): DONE Dec 14. Plays once per visit before the loop: the lower 48 down
    to the house, turning to match the drone's heading, then dissolving into our drone top-down and
@@ -98,12 +98,15 @@ Still open:
    broken around the lakes. Files are zoom-intro*.mp4 (renamed from hero-intro* to bust caches;
    rename again if you rebuild after it has gone live, since videos cache for a day). Rebuild with `scripts/build-zoom-intro.sh` (also after any hero-loop rebuild).
    Skipped for reduced-motion and data-saver visitors, like the loop.
-3. Revised film with the new greenspace wording: Calvin will put it in the Dropbox.
-4. 0.51-acre lot: Rick says "five acres including a separate 0.51-acre lot" is accurate; Calvin
-   said it's legally not part of the 5-acre parcel. Page says "adjoining, negotiable". Confirm.
-5. Amenity list (.docx) vs brochure disagree on: garage (3-car vs four-bay), Inspired Closets
-   (2023 vs 2024), pool equipment (2023 vs 2024), ice machine (200 lb 2022 vs 227 lb new). Page
-   follows the brochure.
+3. Revised film: the current film says "20 Additional Acres ... Part of Your Private HOA" at ~57 s.
+   Rick wants no HOA reference in the video; the editor is changing it to "Nearly 20 Acres of
+   Shared Wooded Greenspace". Calvin will put it in the Dropbox. Swap the-estate-film.mp4 (the
+   hero loop and zoom intro don't use that shot).
+4. 0.51-acre lot: page says "5 acres, with the adjoining 0.51-acre lot available by negotiation".
+   Rick is OK with it (Dec 15) but wants Calvin's input. Waiting on Calvin.
+5. Amenity list vs brochure: Rick, Dec 15, the amenity list is right. Page now says three-car
+   garage with attached workshop (overhead door), Inspired Closets 2023, pool equipment 2023.
+   Ice machine (200 lb 2022 vs 227 lb new) not answered; page still says 227 lb.
 6. Taxes still "On request". Full-resolution twilight photo still wanted.
 
 ## What's on the page
