@@ -91,6 +91,16 @@ Still open:
    `02-A100-FLOOR PLANS-REVISED-10-13.pdf`; sizes approximate. Primary closet addition: Rick, Dec 15:
    ~19' x 14', the width of the primary bath, behind it (drawn dashed). Rebuild the PDF
    with `scripts/build-floor-plan-pdf.sh` after editing `floorPlan` in site.config.ts.
+   Dec 16: Ashlee (PCG) sent a cleaned A100 (no title block) and asked us to sketch in the
+   closet, primary bedroom beams and mechanical yard. The PDF is now 2 pages: the wings plan,
+   then her A100 flattened to a 200 dpi image (so nothing hidden under her white-outs survives),
+   with: closet 19'x14' (island, window seat, hanging walls, per the closet photo), two exposed
+   beams across the primary bedroom (from the primary-suite photo), a fenced mechanical yard
+   along the west wall of the primary wing (approximate, from the drone top-down), MLS areas
+   (4,848 / 2,895 / 7,743) in place of the old area table, the A200 section marker removed and
+   the address in the title column. Source: `assets/floor-plan-detailed.pdf`, edits in
+   `scripts/edit-detailed-floor-plan.py`. Her markup dropped the game room bar; asked whether
+   to put it back. Mechanical yard and beam count need her OK.
 2. Hero intro (Rick asked): DONE Dec 14. Plays once per visit before the loop: the lower 48 down
    to the house, turning to match the drone's heading, then dissolving into our drone top-down and
    into the loop's first frame. Imagery, all public domain: USGS The National Map (NASA Blue
@@ -103,7 +113,7 @@ Still open:
    Shared Wooded Greenspace". Calvin will put it in the Dropbox. Swap the-estate-film.mp4 (the
    hero loop and zoom intro don't use that shot).
 4. 0.51-acre lot: page says "5 acres, with the adjoining 0.51-acre lot available by negotiation".
-   Rick is OK with it (Dec 15) but wants Calvin's input. Waiting on Calvin.
+   Rick is OK with it (Dec 15); Calvin approved the wording Dec 15. DONE.
 5. Amenity list vs brochure: Rick, Dec 15, the amenity list is right. Page now says three-car
    garage with attached workshop (overhead door), Inspired Closets 2023, pool equipment 2023.
    Ice machine (200 lb 2022 vs 227 lb new) not answered; page still says 227 lb.

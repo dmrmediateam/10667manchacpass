@@ -443,7 +443,7 @@ export const site: SiteConfig = {
     items: [
       { title: "The full amenities sheet", body: "Every feature of the house, grounds, pool, workshop and systems, on one document." },
       { title: "Upgrade record", body: "Roofs, HVAC, pool equipment, generator and AV, with the year of each." },
-      { title: "The floor plan", body: "Both floors, colour-coded by wing, with approximate room sizes. Ready to print." },
+      { title: "The floor plan", body: "Both floors, colour-coded by wing, plus the detailed builder's plan with the 2023 closet. Ready to print." },
       { title: "Running costs", body: "A 6-month average electric bill of about $575 a month, and dues of $855 semiannually." },
       { title: "On request from Calvin", body: "The recorded plat and The Landing's restrictions." },
     ],
