@@ -234,7 +234,7 @@ export const site: SiteConfig = {
     eyebrow: "The Film",
     titleLines: [{ text: "Ninety seconds," }, { text: "from the air and on foot", italic: true }],
     body: "The house, the pool courtyard, the pond, the trail and the bayou launch, in one short film.",
-    src: "/videos/the-estate-film.mp4",
+    src: "/videos/the-estate-film-v2.mp4",
     poster: a("aerial-front"),
     duration: "1:30",
     endCta: { label: "Book a Private Tour", form: "showing", location: "film-end" },

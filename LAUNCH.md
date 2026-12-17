@@ -108,10 +108,9 @@ Still open:
    broken around the lakes. Files are zoom-intro*.mp4 (renamed from hero-intro* to bust caches;
    rename again if you rebuild after it has gone live, since videos cache for a day). Rebuild with `scripts/build-zoom-intro.sh` (also after any hero-loop rebuild).
    Skipped for reduced-motion and data-saver visitors, like the loop.
-3. Revised film: the current film says "20 Additional Acres ... Part of Your Private HOA" at ~57 s.
-   Rick wants no HOA reference in the video; the editor is changing it to "Nearly 20 Acres of
-   Shared Wooded Greenspace". Calvin will put it in the Dropbox. Swap the-estate-film.mp4 (the
-   hero loop and zoom intro don't use that shot).
+3. Revised film: Calvin's "revised video.MOV" (Dropbox, Dec 17) says "Nearly 20 acres of shared
+   wooded green space..." at ~57 s, with no HOA reference anywhere. Live as
+   the-estate-film-v2.mp4 (renamed to bust caches; the old file is deleted). DONE.
 4. 0.51-acre lot: page says "5 acres, with the adjoining 0.51-acre lot available by negotiation".
    Rick is OK with it (Dec 15); Calvin approved the wording Dec 15. DONE.
 5. Amenity list vs brochure: Rick, Dec 15, the amenity list is right. Page now says three-car
@@ -144,7 +143,7 @@ Extra analytics events: `video_play`, `video_complete`, `exit_intent`, on top of
   cropped to remove its captions.
 - **`public/videos/estate-loop*.mp4`:** about 10s of caption-free drone footage from the same
   film (3.0 MB desktop, 0.8 MB phone), behind The Land.
-- **`public/videos/the-estate-film.mp4`:** the full 90s film at 720p (21 MB). It only loads when
+- **`public/videos/the-estate-film-v2.mp4`:** the full 90s revised film at 720p (21 MB). It only loads when
   someone presses play.
 - "Teaser Video.mov" ends on "Coming soon…" and is not used.
 
