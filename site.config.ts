@@ -444,7 +444,7 @@ export const site: SiteConfig = {
       { title: "The full amenities sheet", body: "Every feature of the house, grounds, pool, workshop and systems, on one document." },
       { title: "Upgrade record", body: "Roofs, HVAC, pool equipment, generator and AV, with the year of each." },
       { title: "The floor plan", body: "Both floors, colour-coded by wing, plus the detailed builder's plan with the 2023 closet. Ready to print." },
-      { title: "Running costs", body: "A 6-month average electric bill of about $575 a month, and dues of $855 semiannually." },
+      { title: "Running costs", body: "A 6-month average electric bill of about $575 a month." },
       { title: "On request from Calvin", body: "The recorded plat and The Landing's restrictions." },
     ],
     cta: { label: "Get the Owner's File", form: "request", location: "owners-file" },
@@ -524,7 +524,6 @@ export const site: SiteConfig = {
         title: "Financials",
         rows: [
           ["List price", "$2,495,000"],
-          ["HOA dues", "$855, semiannually"],
           ["Electric", "About $575 a month (6-month average)"],
           ["Taxes", "On request"],
           ["Status", "Active"],
